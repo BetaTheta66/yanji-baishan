@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>自驾路线图 · 雪场日暮</title>
+<style>
+:root{--ink:#13242b;--muted:#6a777a;--paper:#f5f0e8;--card:#fffdf9;--line:#ded8ce;--coral:#ef755b;--mint:#81c6b4;--blue:#76a8d5;--gold:#e9bd64;--violet:#9b8ec4;--shadow:0 14px 40px #14252a18;--soft:#f7f9f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 16px 70px}
+header{background:var(--ink);color:#fff;padding:32px 26px 36px;position:relative;overflow:hidden;border-radius:24px;margin:20px 0}
+header:after{content:"";position:absolute;right:-80px;top:-100px;width:280px;height:280px;border:1px solid #ffffff2a;border-radius:50%;box-shadow:0 0 0 32px #ffffff0a}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:#b9d8d1}
+.hero{font-size:clamp(36px,9vw,56px);line-height:1.02;letter-spacing:-.055em;margin:18px 0 12px;font-weight:800}
+.hero-copy{margin:0;color:#d3dedf;max-width:600px;font-size:15px;line-height:1.75}
+.stamp{position:absolute;right:24px;bottom:26px;border:1px solid #e9bd6480;color:var(--gold);padding:10px;border-radius:50%;font-size:10px;text-align:center;transform:rotate(8deg);line-height:1.3}
+
+/* 主推方案 · 大卡 */
+.main-plan{display:block;background:linear-gradient(150deg,#0f2f45,#1b4a6b 55%,#2e7d96);color:#fff;border-radius:24px;padding:26px 24px 24px;box-shadow:0 18px 50px #13242b40;position:relative;overflow:hidden;margin-bottom:14px}
+.main-plan:after{content:"";position:absolute;right:-70px;top:-90px;width:240px;height:240px;border:1px solid #ffffff26;border-radius:50%;box-shadow:0 0 0 28px #ffffff08}
+.main-plan .tagline{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.16em;background:#e9bd64;color:#3a2d0e;border-radius:99px;padding:5px 12px;margin-bottom:14px}
+.main-plan h2{margin:0 0 8px;font-size:clamp(28px,7vw,38px);letter-spacing:-.04em;font-weight:800;line-height:1.1}
+.main-plan .sub{margin:0;font-size:14px;color:#cfe6f2;line-height:1.7;max-width:620px}
+.main-plan .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:9px;margin-top:20px}
+.main-plan .stats div{background:#ffffff1a;border-radius:13px;padding:12px 6px;text-align:center}
+.main-plan .stats strong{display:block;font-size:20px;font-weight:800;line-height:1.15}
+.main-plan .stats span{font-size:10px;opacity:.82;letter-spacing:.04em}
+.main-plan .go{display:inline-flex;align-items:center;gap:7px;margin-top:18px;background:#fffdf9;color:#0f2f45;border-radius:12px;padding:12px 20px;font-size:14.5px;font-weight:800}
+.main-plan:active{transform:scale(.99)}
+
+/* 次级入口 */
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:26px}
+.subs a{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);border-left:4px solid var(--c)}
+.subs a h3{margin:0 0 4px;font-size:15px;font-weight:800}
+.subs a p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.55}
+
+.grp{margin:30px 0 12px;display:flex;align-items:baseline;gap:10px}
+.grp h2{font-size:21px;margin:0;letter-spacing:-.04em;font-weight:800}
+.grp span{font-size:11.5px;color:var(--muted)}
+.list{display:grid;gap:10px}
+.item{display:block;background:var(--card);border-radius:16px;padding:15px 17px;box-shadow:var(--shadow);border-left:4px solid var(--c);transition:.16s}
+.item:active{transform:scale(.985)}
+.item h3{margin:0 0 3px;font-size:15.5px;font-weight:800;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.item h3 small{font-size:10px;font-weight:800;letter-spacing:.08em;border-radius:99px;padding:2px 8px;background:#eef2f4;color:#4a656d}
+.item p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}
+.item .meta{margin-top:7px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#8a9999}
+.item .meta b{color:var(--ink);font-weight:800}
+
+/* 归档区 */
+.archive{margin-top:26px}
+.arch-toggle{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);cursor:pointer;border:1px solid var(--line);font-weight:800;font-size:14px}
+.arch-toggle .ar{font-size:12px;font-weight:700;color:var(--muted)}
+.arch-body{margin-top:10px;display:none}
+.arch-body.open{display:grid;gap:9px}
+.arch-item{display:block;background:#fbf8f3;border:1px dashed #d8d0c4;border-radius:13px;padding:13px 16px}
+.arch-item h4{margin:0 0 3px;font-size:14px;font-weight:800;color:#5a6663}
+.arch-item p{margin:0;font-size:11.5px;color:#8a9999;line-height:1.6}
+
+.note{background:var(--card);border-radius:16px;padding:15px 17px;margin-top:22px;box-shadow:var(--shadow);font-size:13px;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+.footer{text-align:center;color:#74817b;font-size:11px;padding-top:26px;line-height:1.9}
+@media(max-width:700px){.stamp{display:none}}
+
+.alt-plan{display:block;background:linear-gradient(150deg,#3a2350,#5c3d7a 60%,#8a5fa8);color:#fff;border-radius:22px;padding:24px 22px;box-shadow:0 16px 44px #3a235038;position:relative;overflow:hidden;margin-bottom:10px}
+.alt-plan:after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 26px #ffffff08}
+.alt-plan .ap-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.14em;background:#ffffff26;border-radius:99px;padding:4px 11px;margin-bottom:11px}
+.alt-plan .ap-head h3{margin:0;font-size:26px;letter-spacing:-.04em;font-weight:800;line-height:1.15}
+.alt-plan .ap-head p{margin:5px 0 0;font-size:12.5px;color:#e6d5f2;letter-spacing:.2em}
+.alt-plan .ap-desc{margin:13px 0 0;font-size:13.5px;color:#e8dcf3;line-height:1.7;max-width:600px}
+.alt-plan .ap-desc b{color:#ffd9f0}
+.alt-plan .ap-stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:#d8c6e8}
+.alt-plan .ap-stats b{color:#fff;font-size:13px;margin-right:2px}
+.alt-plan .ap-go{display:inline-block;margin-top:15px;background:#fff;color:#4a2f66;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:800}
+
+.maps2{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:10px}
+@media(max-width:700px){.maps2{grid-template-columns:1fr}}
+.mapcard{display:block;background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--c);position:relative;overflow:hidden}
+.mapcard:active{transform:scale(.99)}
+.mapcard .mc-lb{font-size:9.5px;letter-spacing:.16em;font-weight:800;color:var(--c)}
+.mapcard h3{margin:6px 0 2px;font-size:20px;font-weight:800;letter-spacing:-.03em}
+.mapcard .mc-top p{margin:0;font-size:11.5px;color:var(--muted);letter-spacing:.08em}
+.mapcard .mc-desc{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.mapcard .mc-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:10.5px;color:#8a9999}
+.mapcard .mc-meta span{background:#f4f1ea;border-radius:6px;padding:3px 8px}
+</style>
+
+<style>
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 70px}
+.mapbox{background:#fdfcf7;border-radius:18px;padding:10px;box-shadow:0 2px 10px #0000000d;margin:14px 0;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.routecard{background:#fff;border-radius:14px;padding:15px 16px;margin:12px 0;box-shadow:0 1px 3px #0000000f;border-left:4px solid var(--c,#2f6b5a)}
+.routecard h4{margin:0 0 3px;font-size:15.5px;color:#1d2b26;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.routecard h4 .num{font-size:12px;color:#8a8580;font-weight:600;white-space:nowrap}
+.routecard p{margin:0;font-size:13px;color:#4a5551;line-height:1.65}
+.routecard .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px;font-size:11.5px;color:#7a8580}
+.routecard .meta b{color:#2f6b5a}
+table.park{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;background:#fff;border-radius:12px;overflow:hidden}
+table.park th{text-align:left;padding:10px 8px;font-size:11px;letter-spacing:.06em;color:#8a8580;background:#f7f4ed;border-bottom:1px solid #e8e4dc}
+table.park td{padding:10px 8px;border-bottom:1px solid #f4f1ea;color:#3a4340;line-height:1.5}
+table.park td:first-child{font-weight:700;color:#1d2b26;white-space:nowrap}
+.note{font-size:12.5px;color:#6a5648;background:#fff8ee;border-left:3px solid #d79445;padding:11px 13px;border-radius:0 8px 8px 0;margin:14px 0;line-height:1.7}
+h2.sec{font-size:15px;letter-spacing:.06em;color:#8a8580;margin:26px 0 8px;font-weight:700}
+.back{position:fixed;left:14px;bottom:16px;background:#1d2b26;color:#fff;padding:9px 15px;border-radius:999px;font-size:12.5px;text-decoration:none;box-shadow:0 3px 12px #0003;z-index:99}
+</style>
+
+</head><body>
+<header class="hd"><div class="hd-in">
+  <span class="kicker">SELF DRIVE MAP · 2027</span>
+  <h1 class="hero" style="font-size:36px">自驾路线</h1>
+  <p class="hero-copy"><span style="color:#e9bd64;letter-spacing:.3em;font-weight:600">600 公里，四段</span><br>取车长白山西站 · 还车延吉机场</p>
+</div></header>
+
+<div class="wrap">
+<div class="mapbox">
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#5d7d6f"/>
+  </marker>
+</defs>
+<rect width="900" height="620" fill="#f6f2e9"/>
+<!-- 山体轮廓 -->
+<path d="M120,470 Q260,300 380,380 Q470,440 560,360 Q660,270 780,330 Q860,370 900,340 L900,620 L120,620 Z" fill="#e9f0e9"/>
+<path d="M200,430 Q300,330 400,390 Q500,450 600,380" stroke="#cfe0d4" stroke-width="2" fill="none"/>
+<text x="272" y="416" font-size="13" fill="#8aa596" font-weight="700">长 白 山</text>
+
+<!-- 路线1 西站→万达 -->
+<path d="M228,548 L286,506" stroke="#2f6b5a" stroke-width="3.5" stroke-linecap="round"/>
+<text x="128" y="540" font-size="11.5" fill="#2f6b5a" font-weight="700">18 km · 27 min</text>
+
+<!-- 路线2 万达→二道白河→雪岭 -->
+<path d="M300,498 Q420,470 520,392" stroke="#4a7fa5" stroke-width="3" fill="none" stroke-dasharray="8,5"/>
+<path d="M520,392 Q490,330 462,268" stroke="#4a7fa5" stroke-width="3" fill="none" stroke-dasharray="8,5"/>
+<text x="392" y="452" font-size="11.5" fill="#3a6a8a" font-weight="700">130 km · 约 2.5 h</text>
+
+<!-- 路线3 雪岭→延吉 -->
+<path d="M480,258 Q650,210 830,222" stroke="#8a5fa8" stroke-width="3" fill="none"/>
+<text x="596" y="196" font-size="11.5" fill="#7a4f98" font-weight="700">110 km · 约 1.5 h</text>
+
+<!-- 路线4 延吉→机场 -->
+<path d="M846,232 L872,268" stroke="#c0653f" stroke-width="3" stroke-linecap="round"/>
+<text x="796" y="286" font-size="11" fill="#a8552f" font-weight="700">5 km · 20 min</text>
+
+<!-- 路线5 1/3 万达→延吉 高速 -->
+<path d="M310,516 Q560,596 800,300" stroke="#c9a227" stroke-width="2.5" fill="none" stroke-dasharray="4,7"/>
+<text x="470" y="588" font-size="11.5" fill="#a1791a" font-weight="700">1/3 返程高速 · 330 km · 约 4 h</text>
+
+<!-- 点位 -->
+<g>
+  <circle cx="216" cy="558" r="7" fill="#1d2b26"/>
+  <text x="150" y="582" font-size="12.5" fill="#1d2b26" font-weight="800">长白山西站</text>
+  <text x="150" y="598" font-size="10.5" fill="#7a8580">取车点 · 11:30</text>
+</g>
+<g>
+  <circle cx="300" cy="498" r="8" fill="#2f6b5a"/>
+  <text x="262" y="472" font-size="13" fill="#1d2b26" font-weight="800">万达智选</text>
+  <text x="262" y="456" font-size="10.5" fill="#7a8580">住 2 晚 · 地下车库</text>
+</g>
+<g>
+  <circle cx="520" cy="392" r="5.5" fill="#7a8580"/>
+  <text x="532" y="396" font-size="11.5" fill="#5a6560">二道白河</text>
+</g>
+<g>
+  <circle cx="462" cy="258" r="8" fill="#4a7fa5"/>
+  <text x="392" y="246" font-size="13" fill="#1d2b26" font-weight="800" text-anchor="end">雪岭</text>
+  <text x="392" y="230" font-size="10.5" fill="#7a8580" text-anchor="end">日落 16:10</text>
+</g>
+<g>
+  <circle cx="840" cy="222" r="8" fill="#8a5fa8"/>
+  <text x="800" y="206" font-size="13" fill="#1d2b26" font-weight="800">延吉</text>
+  <text x="770" y="190" font-size="10.5" fill="#7a8580">住 1 晚 · 13:30 出发</text>
+</g>
+<g>
+  <circle cx="878" cy="278" r="6" fill="#c0653f"/>
+  <text x="826" y="306" font-size="11.5" fill="#a8552f" font-weight="700">朝阳川机场</text>
+  <text x="826" y="322" font-size="10.5" fill="#7a8580">14:30 还车</text>
+</g>
+
+<!-- 加油点 -->
+<g font-size="9" font-weight="700" fill="#a1791a">
+  <rect x="188" y="520" width="30" height="15" rx="3" fill="#fdf0db"/><text x="193" y="531">加油</text>
+  <rect x="528" y="360" width="30" height="15" rx="3" fill="#fdf0db"/><text x="533" y="371">加油</text>
+  <rect x="798" y="236" width="30" height="15" rx="3" fill="#fdf0db"/><text x="803" y="247">加油</text>
+</g>
+
+<!-- 图例 -->
+<g transform="translate(28,30)">
+  <rect x="0" y="0" width="238" height="118" rx="10" fill="#ffffffdd" stroke="#e0dbd0"/>
+  <text x="14" y="24" font-size="11.5" font-weight="800" fill="#1d2b26">四段车程</text>
+  <line x1="14" y1="40" x2="42" y2="40" stroke="#2f6b5a" stroke-width="3.5"/><text x="50" y="44" font-size="10.5" fill="#4a5551">西站 → 万达</text>
+  <line x1="14" y1="60" x2="42" y2="60" stroke="#4a7fa5" stroke-width="3" stroke-dasharray="7,4"/><text x="50" y="64" font-size="10.5" fill="#4a5551">万达 → 雪岭</text>
+  <line x1="14" y1="80" x2="42" y2="80" stroke="#8a5fa8" stroke-width="3"/><text x="50" y="84" font-size="10.5" fill="#4a5551">雪岭 → 延吉</text>
+  <line x1="14" y1="100" x2="42" y2="100" stroke="#c9a227" stroke-width="2.5" stroke-dasharray="4,6"/><text x="50" y="104" font-size="10.5" fill="#4a5551">1/3 返程高速</text>
+</g>
+</svg>
+</div>
+
+<div class="note"><b>方向别搞反</b>：万达在<b>西坡</b>，雪岭在<b>北坡通往延吉的路上</b>。所以 1/2 是「万达 → 雪岭 → 延吉」单向，不是折返。1/3 从延吉走高速回机场，全程 4 小时。</div>
+
+<h2 class="sec">四段车程</h2>
+
+<div class="routecard" style="--c:#2f6b5a">
+  <h4>① 长白山西站 → 万达智选<span class="num">18 km · 27 min</span></h4>
+  <p>出站取车后直接走主路，导航搜「万达国际度假区」。这一段最好开，双向两车道，除雪及时。</p>
+  <div class="meta"><span><b>停车</b> 酒店地下车库，报房号免费</span><span><b>路况</b> 良好</span></div>
+</div>
+
+<div class="routecard" style="--c:#4a7fa5">
+  <h4>② 万达 → 雪岭<span class="num">约 130 km · 2—2.5 h</span></h4>
+  <p>走环山线经二道白河，翻山到北坡。前 60 公里路况好，过二道白河后进入林区，弯道密、有暗冰。<b>这段是全程唯一的未知数。</b></p>
+  <div class="meta"><span><b>停车</b> 景区停车场，免费</span><span><b>加油</b> 二道白河镇</span><span><b>注意</b> 林区无信号</span></div>
+</div>
+
+<div class="routecard" style="--c:#8a5fa8">
+  <h4>③ 雪岭 → 延吉<span class="num">约 110 km · 1.5 h</span></h4>
+  <p>17:20 出发时天已全黑。下山后接国道，路面宽但会车多，<b>远光灯切近光，别抢道</b>。</p>
+  <div class="meta"><span><b>停车</b> 酒店楼下路边车位</span><span><b>路况</b> 夜路，需谨慎</span></div>
+</div>
+
+<div class="routecard" style="--c:#c0653f">
+  <h4>④ 延吉市区 → 朝阳川机场<span class="num">5 km · 20 min</span></h4>
+  <p>14:10 进还车区，还车点就在航站楼旁。<b>还车前在市区加满油</b>，机场附近加油站要绕 2 公里。</p>
+  <div class="meta"><span><b>还车</b> 1/3 14:30</span><span><b>加油</b> 市区加满再走</span></div>
+</div>
+
+<div class="routecard" style="--c:#c9a227">
+  <h4>⑤ 1/3 备用路线：万达直开延吉<span class="num">330 km · 约 4 h</span></h4>
+  <p>如果 1/2 没去雪岭、直接住万达，1/3 就得走这条高速经敦化到延吉。<b>这天要开 4 小时，再还车赶 15:30 的飞机，很紧。</b></p>
+  <div class="meta"><span><b>出发</b> 10:10 前必须走</span><span><b>休息</b> 敦化服务区</span></div>
+</div>
+
+<h2 class="sec">停车与加油</h2>
+<table class="park">
+<tr><th>地点</th><th>停车</th><th>加油</th></tr>
+<tr><td>长白山西站</td><td>站前广场临时停，取车后即走</td><td>站前 1 km 有加油站，取车后先加满</td></tr>
+<tr><td>万达智选</td><td>地下车库，报房号免费</td><td>度假区内无加油站，最近在松江河镇 5 km</td></tr>
+<tr><td>雪岭景区</td><td>山门停车场，免费，容量小</td><td>无，提前在二道白河加</td></tr>
+<tr><td>延吉如家艾扉</td><td>楼下路边车位，不固定</td><td>市区加油站密集</td></tr>
+<tr><td>朝阳川机场</td><td>还车区，不用停车</td><td>提前在市区加满</td></tr>
+</table>
+
+<h2 class="sec">冬季自驾四条</h2>
+<div class="note"><b>① 雪地胎不是默认配置。</b>取车时摸胎面，纹路深、有细密刀槽才是雪地胎。拿到四季胎就要求换车。<br><b>② 前驱车的下坡。</b>GS3 是前驱，长下坡切低挡位用发动机制动，别一路踩刹车。<br><b>③ 暗冰在桥面和背阴弯。</b>看着是黑的路面反而滑，过弯前 50 米就把速度降下来。<br><b>④ 玻璃水要用 -40℃ 的。</b>取车时确认，不然半路喷不出来，前挡结霜很危险。</div>
+
+<div class="note" style="border-left-color:#2f6b5a;background:#f2f8f5;color:#2f4a40"><b>油费估算</b>：全程约 600 km，GS3 冬季雪地胎油耗约 9—10 L/100km，油价 8 元左右，<b>油费 430—480 元</b>（两人分摊）。页面预算里写的 ¥180—260 是单人价。</div>
+</div>
+<a class="back" href="plan-snow-drive.html">← 返回自驾方案</a>
+</body></html>
