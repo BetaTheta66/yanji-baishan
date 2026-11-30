@@ -46,7 +46,7 @@ section{scroll-margin-top:66px;margin:32px 0}
 .tag.blue{color:#2b6b93}
 .tag.g{color:#1c6e55}
 .placelinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.place{font-size:12.5px;color:#24726c;text-decoration:none;padding:3px 0;border-bottom:1px dashed #b9d8d1}
+
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
 .card h4{margin:0 0 9px;font-size:16px}
 .card ul{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.85}
@@ -142,8 +142,29 @@ section{scroll-margin-top:66px;margin:32px 0}
   .budget td.num:last-child{grid-area:s2}
   .budget tr:last-child td.num{font-size:11px;letter-spacing:-.3px}
 }
-.fliggy-inline{display:inline-flex;align-items:center;gap:5px;background:#FFF1E6;color:#D4530A;border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:800;text-decoration:none;white-space:nowrap}
 .fliggy-inline svg{width:13px;height:13px}
+.xhs-btn{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,#FF3B5C,#E81E40);color:#fff;border-radius:16px;padding:14px 18px;text-decoration:none;box-shadow:0 10px 26px #ff244233;margin-bottom:12px;transition:.16s}
+.xhs-btn:active{transform:scale(.985)}
+.xhs-btn .ico{width:38px;height:38px;flex:0 0 auto;display:block;border-radius:10px}
+.xhs-btn .tx{flex:1;min-width:0}
+.xhs-btn .arrow{font-size:18px;opacity:.85;flex:0 0 auto}
+.xhs-inline{display:inline-flex;align-items:center;gap:5px;background:#FFE9ED;color:#D41E3F;border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:800;text-decoration:none;margin-left:6px;white-space:nowrap}
+.xhs-inline svg{width:13px;height:13px}
+.fliggy-btn{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,#FF8A1F,#FF5400);color:#fff;border-radius:16px;padding:14px 18px;text-decoration:none;box-shadow:0 10px 26px #ff6a0033;margin-bottom:14px;transition:.16s}
+.fliggy-btn:active{transform:scale(.985)}
+.fliggy-btn .ico{width:40px;height:40px;flex:0 0 auto;display:block}
+.fliggy-btn .tx{flex:1;min-width:0}
+.fliggy-btn .arrow{font-size:18px;opacity:.85;flex:0 0 auto}
+.fliggy-inline{display:inline-flex;align-items:center;gap:5px;background:#FFF1E6;color:#D4530A;border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:800;text-decoration:none;margin-left:6px;white-space:nowrap}
+.fliggy-inline svg{width:13px;height:13px}
+/* 统一外链容器 */
+.placelinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px}
+.placelinks>a{margin-left:0!important}
+.place{display:inline-flex;align-items:center;background:#eef5f3;color:#24726c;
+  border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:800;
+  text-decoration:none;white-space:nowrap;border-bottom:none}
+.fliggy-inline,.xhs-inline{vertical-align:middle}
+
 </style>
 </head>
 <body>
