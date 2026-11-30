@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>雪岭落日 · 延吉进沈阳出</title>
+<style>
+:root{--ink:#13242b;--muted:#6a777a;--paper:#f5f0e8;--card:#fffdf9;--line:#ded8ce;--coral:#ef755b;--mint:#81c6b4;--blue:#76a8d5;--gold:#e9bd64;--violet:#9b8ec4;--shadow:0 14px 40px #14252a18;--soft:#f7f9f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 16px 70px}
+header{background:var(--ink);color:#fff;padding:32px 26px 36px;position:relative;overflow:hidden;border-radius:24px;margin:20px 0}
+header:after{content:"";position:absolute;right:-80px;top:-100px;width:280px;height:280px;border:1px solid #ffffff2a;border-radius:50%;box-shadow:0 0 0 32px #ffffff0a}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:#b9d8d1}
+.hero{font-size:clamp(36px,9vw,56px);line-height:1.02;letter-spacing:-.055em;margin:18px 0 12px;font-weight:800}
+.hero-copy{margin:0;color:#d3dedf;max-width:600px;font-size:15px;line-height:1.75}
+.stamp{position:absolute;right:24px;bottom:26px;border:1px solid #e9bd6480;color:var(--gold);padding:10px;border-radius:50%;font-size:10px;text-align:center;transform:rotate(8deg);line-height:1.3}
+
+/* 主推方案 · 大卡 */
+.main-plan{display:block;background:linear-gradient(150deg,#0f2f45,#1b4a6b 55%,#2e7d96);color:#fff;border-radius:24px;padding:26px 24px 24px;box-shadow:0 18px 50px #13242b40;position:relative;overflow:hidden;margin-bottom:14px}
+.main-plan:after{content:"";position:absolute;right:-70px;top:-90px;width:240px;height:240px;border:1px solid #ffffff26;border-radius:50%;box-shadow:0 0 0 28px #ffffff08}
+.main-plan .tagline{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.16em;background:#e9bd64;color:#3a2d0e;border-radius:99px;padding:5px 12px;margin-bottom:14px}
+.main-plan h2{margin:0 0 8px;font-size:clamp(28px,7vw,38px);letter-spacing:-.04em;font-weight:800;line-height:1.1}
+.main-plan .sub{margin:0;font-size:14px;color:#cfe6f2;line-height:1.7;max-width:620px}
+.main-plan .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:9px;margin-top:20px}
+.main-plan .stats div{background:#ffffff1a;border-radius:13px;padding:12px 6px;text-align:center}
+.main-plan .stats strong{display:block;font-size:20px;font-weight:800;line-height:1.15}
+.main-plan .stats span{font-size:10px;opacity:.82;letter-spacing:.04em}
+.main-plan .go{display:inline-flex;align-items:center;gap:7px;margin-top:18px;background:#fffdf9;color:#0f2f45;border-radius:12px;padding:12px 20px;font-size:14.5px;font-weight:800}
+.main-plan:active{transform:scale(.99)}
+
+/* 次级入口 */
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:26px}
+.subs a{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);border-left:4px solid var(--c)}
+.subs a h3{margin:0 0 4px;font-size:15px;font-weight:800}
+.subs a p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.55}
+
+.grp{margin:30px 0 12px;display:flex;align-items:baseline;gap:10px}
+.grp h2{font-size:21px;margin:0;letter-spacing:-.04em;font-weight:800}
+.grp span{font-size:11.5px;color:var(--muted)}
+.list{display:grid;gap:10px}
+.item{display:block;background:var(--card);border-radius:16px;padding:15px 17px;box-shadow:var(--shadow);border-left:4px solid var(--c);transition:.16s}
+.item:active{transform:scale(.985)}
+.item h3{margin:0 0 3px;font-size:15.5px;font-weight:800;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.item h3 small{font-size:10px;font-weight:800;letter-spacing:.08em;border-radius:99px;padding:2px 8px;background:#eef2f4;color:#4a656d}
+.item p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}
+.item .meta{margin-top:7px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#8a9999}
+.item .meta b{color:var(--ink);font-weight:800}
+
+/* 归档区 */
+.archive{margin-top:26px}
+.arch-toggle{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);cursor:pointer;border:1px solid var(--line);font-weight:800;font-size:14px}
+.arch-toggle .ar{font-size:12px;font-weight:700;color:var(--muted)}
+.arch-body{margin-top:10px;display:none}
+.arch-body.open{display:grid;gap:9px}
+.arch-item{display:block;background:#fbf8f3;border:1px dashed #d8d0c4;border-radius:13px;padding:13px 16px}
+.arch-item h4{margin:0 0 3px;font-size:14px;font-weight:800;color:#5a6663}
+.arch-item p{margin:0;font-size:11.5px;color:#8a9999;line-height:1.6}
+
+.note{background:var(--card);border-radius:16px;padding:15px 17px;margin-top:22px;box-shadow:var(--shadow);font-size:13px;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+.footer{text-align:center;color:#74817b;font-size:11px;padding-top:26px;line-height:1.9}
+@media(max-width:700px){.stamp{display:none}}
+
+.alt-plan{display:block;background:linear-gradient(150deg,#3a2350,#5c3d7a 60%,#8a5fa8);color:#fff;border-radius:22px;padding:24px 22px;box-shadow:0 16px 44px #3a235038;position:relative;overflow:hidden;margin-bottom:10px}
+.alt-plan:after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 26px #ffffff08}
+.alt-plan .ap-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.14em;background:#ffffff26;border-radius:99px;padding:4px 11px;margin-bottom:11px}
+.alt-plan .ap-head h3{margin:0;font-size:26px;letter-spacing:-.04em;font-weight:800;line-height:1.15}
+.alt-plan .ap-head p{margin:5px 0 0;font-size:12.5px;color:#e6d5f2;letter-spacing:.2em}
+.alt-plan .ap-desc{margin:13px 0 0;font-size:13.5px;color:#e8dcf3;line-height:1.7;max-width:600px}
+.alt-plan .ap-desc b{color:#ffd9f0}
+.alt-plan .ap-stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:#d8c6e8}
+.alt-plan .ap-stats b{color:#fff;font-size:13px;margin-right:2px}
+.alt-plan .ap-go{display:inline-block;margin-top:15px;background:#fff;color:#4a2f66;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:800}
+
+.maps2{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:10px}
+@media(max-width:700px){.maps2{grid-template-columns:1fr}}
+.mapcard{display:block;background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--c);position:relative;overflow:hidden}
+.mapcard:active{transform:scale(.99)}
+.mapcard .mc-lb{font-size:9.5px;letter-spacing:.16em;font-weight:800;color:var(--c)}
+.mapcard h3{margin:6px 0 2px;font-size:20px;font-weight:800;letter-spacing:-.03em}
+.mapcard .mc-top p{margin:0;font-size:11.5px;color:var(--muted);letter-spacing:.08em}
+.mapcard .mc-desc{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.mapcard .mc-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:10.5px;color:#8a9999}
+.mapcard .mc-meta span{background:#f4f1ea;border-radius:6px;padding:3px 8px}
+</style>
+
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 70px}
+.day{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 3px #0000000f;border-left:4px solid var(--c,#2f6b5a)}
+.day .pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#fff;background:var(--c,#2f6b5a);padding:3px 9px;border-radius:5px}
+.day h3{margin:10px 0 2px;font-size:18px;letter-spacing:-.02em;color:#1d2b26}
+.day .dh{margin:0 0 10px;font-size:12.5px;color:#8a8580}
+.slot{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed #eee9e0}
+.slot:last-child{border-bottom:none}
+.slot .t{flex:0 0 54px;font-weight:800;font-size:13px;color:var(--c,#2f6b5a);font-variant-numeric:tabular-nums}
+.slot .b{font-size:13px;line-height:1.6;color:#3a4340}
+.slot .b b{display:block;color:#1d2b26;margin-bottom:2px}
+.slot .b p{margin:0;font-size:12.5px;color:#6a7570}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:5px;vertical-align:1px}
+.tag.g{background:#e5f0ec;color:#2f6b5a}.tag.r{background:#fbe9e5;color:#a8482c}.tag.y{background:#fdf0db;color:#a36b13}.tag.b{background:#e3eef7;color:#2b6b93}
+.note{font-size:12.5px;color:#6a5648;background:#fff8ee;border-left:3px solid #d79445;padding:11px 13px;border-radius:0 8px 8px 0;margin:14px 0;line-height:1.7}
+.cmp{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.cmp th{text-align:left;padding:8px 5px;font-size:11px;color:#8a8580;border-bottom:1px solid #e8e4dc}
+.cmp td{padding:8px 5px;border-bottom:1px solid #f4f1ea;color:#3a4340}
+.cmp td:first-child{color:#8a8580;width:32%}
+.back{position:fixed;left:14px;bottom:16px;background:#1d2b26;color:#fff;padding:9px 15px;border-radius:999px;font-size:12.5px;text-decoration:none;box-shadow:0 3px 12px #0003;z-index:99}
+h2.sec{font-size:15px;letter-spacing:.06em;color:#8a8580;margin:26px 0 6px;font-weight:700}
+</style>
+
+</head><body>
+<header class="hd">
+  <div class="hd-in">
+    <span class="kicker">PLAN D · 2027</span>
+    <h1 class="hero" style="font-size:38px">雪岭落日</h1>
+    <p class="hero-copy"><span style="color:#e9bd64;letter-spacing:.3em;font-weight:600">延吉进，沈阳出，日落夹在中间</span><br>12/31—1/3 · 2 人 · 万达 2 晚 · 滑雪不打折</p>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="note"><b>和「延吉白山」的区别只有一处</b>：1/1 下午不去赶 16:33 的高铁，改成包车绕去雪岭看日落，当晚直接开到万达。滑雪时间一天没少，多的是一场日落和一段夜路。</div>
+
+<div class="day" style="--c:#4a7fa5">
+  <span class="pill">DAY 01 · 12/31 周四</span>
+  <h3>深圳 → 北京大兴</h3>
+  <p class="dh">下班后走，不请假</p>
+  <div class="slot"><div class="t">19:30</div><div class="b"><b>出发宝安 T3</b><p>下班直接去机场。</p></div></div>
+  <div class="slot"><div class="t">21:00</div><div class="b"><b>深圳 → 北京大兴<span class="tag b">¥1,934/人</span></b><p>00:45 落地。</p></div></div>
+  <div class="slot"><div class="t">01:30</div><div class="b"><b>美宸酒店 · 2 间单人间<span class="tag g">¥315/间</span></b><p>大兴航站楼二层，不出楼，睡 6 小时。</p></div></div>
+</div>
+
+<div class="day" style="--c:#8f4a2c">
+  <span class="pill">DAY 02 · 1/1 周五</span>
+  <h3>延吉写真 → 雪岭日落 → 万达</h3>
+  <p class="dh">全程最满的一天</p>
+  <div class="slot"><div class="t">08:15</div><div class="b"><b>大兴 → 延吉<span class="tag b">¥约 800/人</span></b><p>09:35 落地朝阳川。</p></div></div>
+  <div class="slot"><div class="t">10:15</div><div class="b"><b>到民俗园 · 换装<span class="tag g">写真 2 小时版</span></b><p>行李寄存园内，妆造 40 分钟。</p></div></div>
+  <div class="slot"><div class="t">10:30</div><div class="b"><b>拍摄 10:30—12:30</b><p>比原方案压缩 1 小时，只拍主场景。</p></div></div>
+  <div class="slot"><div class="t">12:40</div><div class="b"><b>午餐 · 打包带走</b><p>全州拌饭或冷面，吃完就走，不坐着聊。</p></div></div>
+  <div class="slot"><div class="t">13:20</div><div class="b"><b>包车出发 → 雪岭<span class="tag y">约 1.5 小时</span></b><p>延吉西北方向。这是这条线唯一顺路的一段。</p></div></div>
+  <div class="slot"><div class="t">14:50</div><div class="b"><b>到雪岭 · 换装上山</b><p>山门到观景点 40 分钟，山上比市区低 5 度。</p></div></div>
+  <div class="slot"><div class="t">16:10</div><div class="b"><b>日落<span class="tag g">核心</span></b><p>1 月初长白山日落约 16:00—16:15。雾凇加落日，这趟的合照就在这拍。</p></div></div>
+  <div class="slot"><div class="t">17:00</div><div class="b"><b>下山 → 经二道白河去万达<span class="tag r">约 2.5 小时</span></b><p>绕到北坡再走环山线回西坡。<b>这段是全程最累的一段，车上补觉。</b></p></div></div>
+  <div class="slot"><div class="t">19:40</div><div class="b"><b>到万达假日智选<span class="tag g">¥1,600/间 × 2 晚</span></b><p>办入住，泡个温泉，吃晚饭。行李当天就能放好。</p></div></div>
+</div>
+
+<div class="day" style="--c:#2f6b5a">
+  <span class="pill">DAY 03 · 1/2 周六</span>
+  <h3>全天滑雪</h3>
+  <p class="dh">雪票 1/2 · 教练带滑</p>
+  <div class="slot"><div class="t">08:40</div><div class="b"><b>雪具大厅找教练</b><p>1 对 1 全天 ¥1,500/人。</p></div></div>
+  <div class="slot"><div class="t">09:20</div><div class="b"><b>魔毯区开始</b><p>基础动作两小时，能控制速度后再上绿道。</p></div></div>
+  <div class="slot"><div class="t">11:30</div><div class="b"><b>午餐</b><p>雪场或酒店，别回房间睡。</p></div></div>
+  <div class="slot"><div class="t">12:30</div><div class="b"><b>绿道上半段</b><p>教练带滑，压弯和刹车重点练。</p></div></div>
+  <div class="slot"><div class="t">15:30</div><div class="b"><b>教练带下山</b><p>末段自己走一遍，确认能独立下来。</p></div></div>
+  <div class="slot"><div class="t">17:00</div><div class="b"><b>温泉</b><p>套餐含汉拿山温泉。泡之前拉伸 15 分钟。</p></div></div>
+</div>
+
+<div class="day" style="--c:#d79445">
+  <span class="pill">DAY 04 · 1/3 周日</span>
+  <h3>上午滑雪 → 沈阳 → 深圳</h3>
+  <p class="dh">雪票 2/2</p>
+  <div class="slot"><div class="t">08:40</div><div class="b"><b>自己滑到 15:30</b><p>比原方案多 3 小时，不用 12:30 收板。</p></div></div>
+  <div class="slot"><div class="t">15:45</div><div class="b"><b>取行李 → 长白山西站</b><p>18 km，27 分钟。</p></div></div>
+  <div class="slot"><div class="t">16:15</div><div class="b"><b>G8146 长白山西 → 沈阳<span class="tag b">¥214</span></b><p>18:14 到。</p></div></div>
+  <div class="slot"><div class="t">18:20</div><div class="b"><b>沈阳站 → 桃仙 T3 贵宾楼<span class="tag y">打车 40—50 分钟</span></b><p>地铁 2 号线约 1 小时，提雪具不方便。</p></div></div>
+  <div class="slot"><div class="t">20:30</div><div class="b"><b>沈阳 → 深圳<span class="tag b">¥1,638/人</span></b><p>G56134 / 实际承运 ZH9604。01:00 落地宝安。</p></div></div>
+</div>
+
+<h2 class="sec">和「延吉白山」比</h2>
+<div class="day" style="--c:#8a8580">
+<table class="cmp">
+<tr><th></th><th>延吉白山</th><th>雪岭落日</th></tr>
+<tr><td>1/1 白天</td><td>延吉 5 小时，写真 2—3h</td><td>延吉 2.5 小时，写真压到 2h</td></tr>
+<tr><td>1/1 下午</td><td>16:33 高铁进山</td><td><b>雪岭日落</b>，晚上开去万达</td></tr>
+<tr><td>1/1 晚间</td><td>18:41 到站，19:40 到店</td><td>19:40 到店（走夜路 2.5h）</td></tr>
+<tr><td>滑雪</td><td>1/2 全天 + 1/3 大半天</td><td><b>完全一样</b></td></tr>
+<tr><td>1/3 返程</td><td>15:30 收板</td><td>15:30 收板</td></tr>
+<tr><td>2 人预算</td><td>¥16,450—17,710</td><td>约 ¥17,600—18,600</td></tr>
+</table>
+</div>
+
+<div class="note"><b>多花的钱在哪</b><br>包车（延吉 → 雪岭 → 万达，含等日落）约 ¥900—1,200，比高铁多 ¥700—1,000。<br>雪岭门票约 ¥80/人。<br>机票贵 ¥51/人（改 20:30 那班）。<br><b>合计多 ¥1,000—1,300。</b></div>
+
+<h2 class="sec">必须先落实的三件事</h2>
+<div class="note"><b>① 雪岭 1 月是否开放</b>：景区冬季营业时间、门票、是否因雪封山。这个我没查到可靠信源。<br><b>② 雪岭 → 万达的实际车程</b>：我按地图关系推算是 2.5 小时，可能是 3 小时。超过 3 小时，到店就 20:00 以后了。<br><b>③ 包车是否接受夜路</b>：17:20 出发时天已全黑，山路要四驱和雪地胎。<b>这三点没确认之前，别退 16:33 的高铁票。</b></div>
+
+<h2 class="sec">这个方案适合谁</h2>
+<div class="note" style="border-left-color:#2f6b5a;background:#f2f8f5;color:#2f4a40"><b>适合</b>：不想为了日落牺牲滑雪时间，也不想重排机票和住宿。<br><b>不适合</b>：受不了长途夜路、或者只想在延吉慢慢逛一整天的人。1/1 这天从早 8 点到晚 8 点基本都在路上。</div>
+
+</div>
+<a class="back" href="index.html">← 方案总览</a>
+</body></html>
