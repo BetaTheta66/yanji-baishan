@@ -3,18 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>雪岭地图 · 日落路线</title>
+<title>雪岭 · 林海与驯鹿</title>
 <style>
 :root{--ink:#1d2b26;--muted:#7a8580;--paper:#f5f0e8;--card:#fffdf9;--line:#e6e0d4;--teal:#2f6b5a;--blue:#4a7fa5;--violet:#8a5fa8;--coral:#c0653f;--gold:#c9a227}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;padding-bottom:30px}
 .hero{background:linear-gradient(150deg,#231a33 0%,#4d3468 55%,#8a5fa8 100%);color:#fff;padding:30px 22px 34px;margin:0 0 14px;border-radius:0 0 22px 22px}
-.hero .k{color:#d5c2e8!important}
-.hero h1{color:#fff}
-.hero p{color:#e0d2ee!important}
-.hero .k{font-size:10.5px;letter-spacing:.22em;font-weight:800;color:var(--muted)}
-.hero h1{margin:6px 0 4px;font-size:30px;letter-spacing:-.035em}
-.hero p{margin:0;font-size:13px;color:var(--muted)}
+.hero .k{font-size:10.5px;letter-spacing:.22em;font-weight:800;color:#d5c2e8}
+.hero h1{margin:6px 0 4px;font-size:30px;letter-spacing:-.035em;color:#fff}
+.hero p{margin:0;font-size:13px;color:#e0d2ee}
 .mapwrap{max-width:820px;margin:8px auto 0;padding:0 12px}
 .mapbox{background:#fbf8f1;border-radius:18px;padding:8px;box-shadow:0 2px 12px #14252a0f}
 svg{display:block;width:100%;height:auto}
@@ -27,7 +24,6 @@ svg{display:block;width:100%;height:auto}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chip{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:#f0ece3;color:#6a7570;text-decoration:none}
 .chip.g{background:#e5f0ec;color:var(--teal)}.chip.y{background:#fdf0db;color:#a1791a}.chip.r{background:#fbe9e5;color:#a8482c}
-.chip.nav{background:var(--ink);color:#fff}
 .note{font-size:12.5px;color:#6a5648;background:#fff8ee;border-left:3px solid #d79445;padding:11px 13px;border-radius:0 8px 8px 0;margin:12px 0;line-height:1.7}
 .note b{color:#8a5a2a}
 .danger{background:#fdf1ee;border-left-color:#c0653f;color:#7a4433}
@@ -36,111 +32,128 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--card
 th{text-align:left;padding:9px 8px;font-size:10.5px;letter-spacing:.06em;color:var(--muted);background:#f7f4ed}
 td{padding:9px 8px;border-top:1px solid #f4f1ea;color:#3a4340}
 td:first-child{font-weight:700;color:#1d2b26}
+.price{text-align:right;white-space:nowrap;color:#8a5a2a;font-weight:700}
 .back{position:fixed;left:14px;bottom:16px;background:#1d2b26;color:#fff;padding:9px 15px;border-radius:999px;font-size:12.5px;text-decoration:none;box-shadow:0 3px 12px #0003;z-index:99}
 </style>
 </head>
 <body>
 <div class="hero">
-  <div class="k">XUELING · SUNSET · 2027</div>
+  <div class="k">XUELING · 仙峰雪岭 · 2027</div>
   <h1>雪岭</h1>
-  <p>1/2 下午 · 万达开出 2.5 小时，看完日落再去延吉</p>
+  <p>1/2 下午 · 雾凇林海、驯鹿园、远眺主峰</p>
 </div>
 
 <div class="mapwrap">
 <div class="mapbox">
 <svg viewBox="0 0 820 560" xmlns="http://www.w3.org/2000/svg">
 <rect width="820" height="560" fill="#fbf8f1"/>
-
-<!-- 山地 -->
 <path d="M0,330 Q150,240 300,320 Q450,400 600,320 Q720,255 820,300 L820,560 L0,560 Z" fill="#eaf1ea"/>
 <path d="M40,380 Q190,290 340,370 Q490,450 640,360" stroke="#d5e3d7" stroke-width="2.5" fill="none"/>
 <text x="70" y="330" font-size="13" fill="#9cb4a5" font-weight="700" letter-spacing="4">长 白 山</text>
 
-<!-- 路线：万达→雪岭 -->
-<path d="M120,470 Q230,430 330,380 Q390,350 430,300" stroke="#4a7fa5" stroke-width="4" fill="none" stroke-dasharray="10,7" stroke-linecap="round"/>
-<text x="150" y="418" font-size="12" fill="#3a6a8a" font-weight="800">130 km · 2—2.5 h</text>
+<path d="M116,470 Q230,430 330,380 Q390,350 430,300" stroke="#4a7fa5" stroke-width="4" fill="none" stroke-dasharray="10,7" stroke-linecap="round"/>
+<text x="140" y="414" font-size="12" fill="#3a6a8a" font-weight="800">155 km · 约 3 小时</text>
 
-<!-- 路线：雪岭→延吉 -->
 <path d="M452,282 Q600,220 730,190" stroke="#8a5fa8" stroke-width="4" fill="none" stroke-linecap="round"/>
-<text x="540" y="222" font-size="12.5" fill="#7a4f98" font-weight="800">110 km · 1.5 h</text>
+<text x="540" y="222" font-size="12.5" fill="#7a4f98" font-weight="800">120 km · 2—2.5 h</text>
 
-<!-- 点位 -->
 <g>
-  <circle cx="120" cy="478" r="9" fill="#2f6b5a" stroke="#fff" stroke-width="2.5"/>
-  <text x="120" y="503" font-size="12.5" fill="#1d2b26" font-weight="800" text-anchor="middle">万达</text>
-  <text x="120" y="519" font-size="10" fill="#7a8580" text-anchor="middle">12:30 出发</text>
+  <circle cx="116" cy="478" r="9" fill="#2f6b5a" stroke="#fff" stroke-width="2.5"/>
+  <text x="116" y="503" font-size="12.5" fill="#1d2b26" font-weight="800" text-anchor="middle">万达</text>
+  <text x="116" y="519" font-size="10" fill="#7a8580" text-anchor="middle">11:30 出发</text>
 </g>
 <g>
   <circle cx="330" cy="380" r="6" fill="#7a8580" stroke="#fff" stroke-width="2"/>
   <text x="344" y="384" font-size="11" fill="#5a6560">二道白河 · 加油</text>
 </g>
 <g>
-  <circle cx="436" cy="296" r="11" fill="#4a7fa5" stroke="#fff" stroke-width="3"/>
+  <circle cx="436" cy="296" r="11" fill="#8a5fa8" stroke="#fff" stroke-width="3"/>
   <text x="436" y="300" font-size="10" fill="#fff" font-weight="800" text-anchor="middle">雪</text>
   <text x="436" y="330" font-size="13.5" fill="#1d2b26" font-weight="800" text-anchor="middle">雪岭</text>
-  <text x="436" y="346" font-size="10.5" fill="#7a8580" text-anchor="middle">15:00 到 · 16:10 日落</text>
+  <text x="500" y="330" font-size="10.5" fill="#7a8580">14:30 到 · 16:00 闭园</text>
 </g>
 <g>
-  <circle cx="744" cy="188" r="9" fill="#8a5fa8" stroke="#fff" stroke-width="2.5"/>
+  <circle cx="744" cy="188" r="9" fill="#c0653f" stroke="#fff" stroke-width="2.5"/>
   <text x="744" y="213" font-size="12.5" fill="#1d2b26" font-weight="800" text-anchor="middle">延吉</text>
-  <text x="744" y="229" font-size="10" fill="#7a8580" text-anchor="middle">18:50 到</text>
+  <text x="744" y="229" font-size="10" fill="#7a8580" text-anchor="middle">19:00 到</text>
 </g>
 
-<!-- 日落示意 -->
-<circle cx="470" cy="160" r="26" fill="#ffd97a" opacity=".55"/>
-<text x="470" y="120" font-size="11" fill="#a1791a" font-weight="800" text-anchor="middle">16:10 日落</text>
-<text x="470" y="136" font-size="9.5" fill="#b09a70" text-anchor="middle">16:30 全黑</text>
-<line x1="436" y1="240" x2="462" y2="186" stroke="#e0c98a" stroke-width="1.5" stroke-dasharray="3,3"/>
+<circle cx="470" cy="160" r="24" fill="#ffd97a" opacity=".5"/>
+<text x="470" y="122" font-size="11" fill="#a1791a" font-weight="800" text-anchor="middle">16:04 日落</text>
+<text x="470" y="138" font-size="9.5" fill="#b09a70" text-anchor="middle">在园外看</text>
+<line x1="440" y1="244" x2="462" y2="184" stroke="#e0c98a" stroke-width="1.5" stroke-dasharray="3,3"/>
 </svg>
 </div>
 </div>
 
 <div class="wrap">
-<div class="note"><b>为什么是这条路</b>：万达在<b>西坡</b>，雪岭在<b>北坡通往延吉的路上</b>。所以从万达过去要绕二道白河，回程往东北去延吉，<b>不是折返</b>——这是全程唯一顺路的一段。</div>
+<div class="note danger"><b>先说这个：景区 16:00 闭园，15:00 停止入园。</b><br>1/2 日落是 16:04。也就是说——<b>在雪岭园内看不到日落</b>，那时候门已经关了。<br>可行做法：<b>15:45 下山，16:00 出园，在停车场一带的高处看落日贴山脊。</b></div>
+
+<div class="note"><b>它到底在哪</b>：雪岭本名老爷岭，在和龙市与安图县交界的<b>仙峰国家森林公园</b>里，海拔 1457 米。距二道白河 62—70 km，距延吉 120 km，<b>距万达 155—165 km</b>。<br>从万达过去要经二道白河绕，不是顺路。</div>
+
+<div class="sec">看什么</div>
+<div class="card" style="--c:#8a5fa8">
+  <h4>雾凇林海<span class="n">主角</span></h4>
+  <p>原始红松与云杉林，雪压枝头形成「奶油圣诞树」。小路上山人少，是出片主力段。</p>
+</div>
+<div class="card" style="--c:#4a7fa5">
+  <h4>山顶驯鹿园<span class="n">终点</span></h4>
+  <p>可以喂驯鹿、合影，饲料 ¥30/份。驯鹿在侧逆光下轮廓最好看。</p>
+</div>
+<div class="card" style="--c:#c0653f">
+  <h4>观景台 · 远眺主峰<span class="n">免费</span></h4>
+  <p>山顶观景台能看到长白山主峰。山下游客中心二楼也有观景平台，车直接停门口。</p>
+</div>
+
+<div class="sec">要花多少钱</div>
+<table>
+<tr><th>项目</th><th>价格</th></tr>
+<tr><td>门票（含林海徒步+驯鹿园）</td><td class="price">¥81—95/人</td></tr>
+<tr><td>雪地摩托（上山，单程）</td><td class="price">约 ¥190/人</td></tr>
+<tr><td>马拉爬犁（林海穿越）</td><td class="price">约 ¥120/人</td></tr>
+<tr><td>驯鹿饲料</td><td class="price">¥30/份</td></tr>
+<tr><td>门票+摩托+爬犁 套票</td><td class="price">¥428/人</td></tr>
+</table>
+<div class="note">雪地摩托和马拉爬犁<b>主要功能是代步上山</b>，不是玩一小时的娱乐项目。1 小时停留只够「摩托上山 + 驯鹿园 + 观景台 + 摩托下山」。想省钱可以徒步，上山 30—45 分钟。</div>
 
 <div class="sec">1/2 下午的时间账</div>
-
 <div class="card" style="--c:#2f6b5a">
-  <h4>12:30　万达出发<span class="n">0 km</span></h4>
-  <p>11:45 收雪、退房、装车。中午打包饭团，车上吃。<b>12:30 是最后发车时间</b>，再晚就赶不上日落。</p>
-  <div class="chips"><span class="chip g">停车：酒店车库</span><span class="chip y">车上带热水</span></div>
+  <h4>11:30　万达出发<span class="n">0 km</span></h4>
+  <p>10:45 收雪、退房、装车。中午打包饭团车上吃。<b>11:30 是最后发车时间。</b></p>
+  <div class="chips"><span class="chip r">12:00 没走就放弃雪岭</span></div>
 </div>
-
 <div class="card" style="--c:#7a8580">
-  <h4>13:20　二道白河<span class="n">约 60 km</span></h4>
-  <p>进林区前<b>最后一个加油点</b>。油不满就在这加满——雪岭一带没有加油站。</p>
+  <h4>12:40　二道白河<span class="n">约 94 km</span></h4>
+  <p>进林区前最后一个加油点。之后手机信号会断。</p>
   <div class="chips"><span class="chip y">最后加油</span><span class="chip r">之后无信号</span></div>
 </div>
-
+<div class="card" style="--c:#8a5fa8">
+  <h4>14:30　雪岭山门<span class="n">155 km</span></h4>
+  <p>买票入园（¥81—95/人）。<b>车不能开上山</b>，停山下停车场。雪地摩托 5 分钟或徒步 30—45 分钟。</p>
+  <div class="chips"><span class="chip r">15:00 停止入园</span></div>
+</div>
 <div class="card" style="--c:#4a7fa5">
-  <h4>15:00　雪岭山门<span class="n">约 130 km</span></h4>
-  <p>停车场在门口，<b>免费但位少</b>，元旦可能停满。换装、上洗手间，然后上山。</p>
-  <div class="chips"><span class="chip g">停车免费</span><span class="chip r">车位少</span></div>
+  <h4>15:00　山顶 · 驯鹿园 + 观景台<span class="n">45 分钟</span></h4>
+  <p>雾凇林海拍够、驯鹿喂一下、观景台远眺主峰。<b>只有 45 分钟，别在驯鹿园耗太久。</b></p>
+  <div class="chips"><span class="chip g">核心 45 分钟</span></div>
 </div>
-
+<div class="card" style="--c:#c0653f">
+  <h4>16:05　山门外看日落<span class="n">16:00 闭园</span></h4>
+  <p>1 月初日落 16:04，在停车场一带的高处能拍到落日贴山脊。<b>这是唯一可行的日落位置。</b></p>
+  <div class="chips"><span class="chip y">园内看不到</span></div>
+</div>
 <div class="card" style="--c:#8a5fa8">
-  <h4>16:10　观景点 · 日落<span class="n">上山 40 分钟</span></h4>
-  <p>1 月初长白山日落约 <b>16:00—16:15</b>，窗口只有 20 分钟。<b>16:30 天全黑</b>，拍完立刻下山。</p>
-  <div class="chips"><span class="chip g">核心</span><span class="chip r">别恋战</span></div>
+  <h4>16:30　出发延吉<span class="n">120 km · 2—2.5 h</span></h4>
+  <p>天黑后走省道，弯道多、有暗冰。19:00 到如家艾扉，放行李就出门吃晚饭。</p>
+  <div class="chips"><span class="chip r">夜路</span></div>
 </div>
-
-<div class="card" style="--c:#8a5fa8">
-  <h4>17:20　下山 → 延吉<span class="n">110 km · 1.5 h</span></h4>
-  <p>天黑后走国道，<b>弯道提前减速，远光切近光</b>。18:50 到如家艾扉，放行李就出门吃晚饭。</p>
-  <div class="chips"><span class="chip r">夜路</span><span class="chip">车上补觉</span></div>
-</div>
-
-<div class="sec">停车与路况</div>
-<table>
-<tr><th>地点</th><th>停车</th><th>说明</th></tr>
-<tr><td>雪岭山门</td><td>免费</td><td>土石场地，容量小，元旦易满；停路边要走更远</td></tr>
-<tr><td>观景点</td><td>无</td><td>车停山门，步行或坐景区车上山约 40 分钟</td></tr>
-</table>
 
 <div class="sec">三条要紧的</div>
-<div class="note danger"><b>① 车程必须实测</b>：万达 → 雪岭我按地图推是 2—2.5 小时，可能 3 小时。出发前用导航跑一遍，超过 2.5 小时就别去。<br><b>② 景区可能封山</b>：1 月是否营业、门票多少、山路封不封，提前打电话。封了就退到锦江木屋村（30 分钟）或讷殷古城（40 分钟）。<br><b>③ 林区没信号</b>：二道白河之后手机基本无服务，<b>提前下离线地图</b>，告诉酒店你几点到。</div>
+<div class="note danger"><b>① 3 小时车程是硬约束</b>：万达 → 雪岭 155—165 km，地图算 2.5 小时，实际走山路常要 3 小时。<b>14:30 没到山门，15:00 就进不去。</b><br><b>② 出发前打电话</b>：确认 1 月是否正常开放、15:00 停止入园是否准确、山门能不能现场买票。<br><b>③ 备选方案要想好</b>：赶不上就改<b>锦江木屋村</b>（车程 30 分钟）或<b>讷殷古城</b>（40 分钟），16:00 前到，日落照看，当晚照样到延吉。</div>
 
-<div class="note"><b>带什么</b>：防风外套、雪套、手套、暖宝宝、头灯（下山天黑）、保温杯、充电宝。<b>山上比万达低 5 度，风大得多。</b></div>
+<div class="note"><b>带什么</b>：防风外套、雪套、<b>冰爪</b>（小路雪深踩实后打滑）、手套、暖宝宝、头灯（下山天黑）、充电宝。<b>山上比万达低 5 度，风大得多。</b></div>
+
+<div class="note" style="border-left-color:#7a8580;background:#f4f2ed;color:#5a6560"><b>数据来源</b>：门票与开放时间为 2026-12-01 携程/去哪儿页面价，<b>2027 年 1 月出行前需复核</b>。雪地摩托、爬犁价格为游客口述，非官方牌价。</div>
 </div>
 
 <a class="back" href="yanji-baishan-alt.html">← 返回主方案</a>
