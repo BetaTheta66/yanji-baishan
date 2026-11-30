@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>自驾路线 · 雪场日暮</title>
 <link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="mc.css">
+<link rel="stylesheet" href="mc-default.css">
 <style>
 :root{--ink:#1d2b26;--muted:#7a8580;--paper:#f5f0e8;--card:#fffdf9;--line:#e6e0d4;--teal:#2f6b5a;--blue:#4a7fa5;--violet:#8a5fa8;--coral:#c0653f;--gold:#c9a227}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -51,6 +53,11 @@ body{background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkM
 .leaflet-popup-tip{box-shadow:none!important}
 .pin{width:20px;height:20px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 2px 7px #0004;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff}
 .pin.on{transform:scale(1.35);box-shadow:0 0 0 5px #ffd97a66,0 3px 10px #0005;transition:.2s}
+
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:#2f6b5a55!important}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{
+  background:#2f6b5a!important;color:#fff!important;font-weight:800!important;
+  font-family:inherit!important;box-shadow:0 2px 8px #0004}
 </style>
 </head>
 <body>
@@ -71,6 +78,7 @@ body{background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkM
 </div>
 
 <script src="leaflet.js"></script>
+<script src="mc.js"></script>
 <script>
 const STOPS=[
  // 1/1
@@ -152,13 +160,18 @@ L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scal
 L.control.zoom({position:'bottomright'}).addTo(map);
 
 const byId={},markers={};
+const cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:52,
+  spiderfyOnMaxZoom:true,disableClusteringAtZoom:14});
+map.addLayer(cluster);
 STOPS.forEach((s,i)=>{
   byId[s.id]=s;
   const icon=L.divIcon({className:'',iconSize:[20,20],iconAnchor:[10,10],
     html:`<div class="pin" style="--c:${s.c}">${i+1}</div>`});
-  const m=L.marker([s.lat,s.lng],{icon}).addTo(map);
+  const m=L.marker([s.lat,s.lng],{icon});
   m.bindPopup(`<b>${s.n}</b>${s.t}　${s.x}`);
   m.on('click',()=>select(s.id,false));
+  m._sid=s.id;
+  cluster.addLayer(m);
   markers[s.id]=m;
 });
 
@@ -202,8 +215,9 @@ function select(id,fly){
   document.querySelectorAll('.pin').forEach(x=>x.classList.remove('on'));
   const s=byId[id];
   if(fly){
-    map.flyTo([s.lat,s.lng],Math.max(map.getZoom(),12),{duration:.7});
-    markers[id].openPopup();
+    const z=Math.max(map.getZoom(),14);
+    map.flyTo([s.lat,s.lng],z,{duration:.7});
+    cluster.zoomToShowLayer(markers[id],()=>markers[id].openPopup());
     const el=document.querySelector(`.stop[data-id="${id}"]`);
     if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
   }else{
