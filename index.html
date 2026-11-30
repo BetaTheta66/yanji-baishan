@@ -32,8 +32,9 @@ header:after{content:"";position:absolute;right:-80px;top:-100px;width:280px;hei
 .main-plan:active{transform:scale(.99)}
 
 /* 次级入口 */
-.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:26px}
-.subs a{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);border-left:4px solid var(--c)}
+.subs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:26px}
+@media(max-width:380px){.subs{grid-template-columns:1fr}}
+.subs a{display:flex;flex-direction:column;background:var(--card);border-radius:18px;padding:16px 17px;box-shadow:var(--shadow);border-left:4px solid var(--c);height:100%}
 .subs a h3{margin:0 0 4px;font-size:15px;font-weight:800}
 .subs a p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.55}
 
@@ -41,7 +42,7 @@ header:after{content:"";position:absolute;right:-80px;top:-100px;width:280px;hei
 .grp h2{font-size:21px;margin:0;letter-spacing:-.04em;font-weight:800}
 .grp span{font-size:11.5px;color:var(--muted)}
 .list{display:grid;gap:10px}
-.item{display:block;background:var(--card);border-radius:16px;padding:15px 17px;box-shadow:var(--shadow);border-left:4px solid var(--c);transition:.16s}
+.item{display:block;background:var(--card);border-radius:18px;padding:16px 17px;box-shadow:var(--shadow);border-left:4px solid var(--c);transition:.16s}
 .item:active{transform:scale(.985)}
 .item h3{margin:0 0 3px;font-size:15.5px;font-weight:800;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .item h3 small{font-size:10px;font-weight:800;letter-spacing:.08em;border-radius:99px;padding:2px 8px;background:#eef2f4;color:#4a656d}
@@ -78,7 +79,7 @@ header:after{content:"";position:absolute;right:-80px;top:-100px;width:280px;hei
 .maps2{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:10px}
 @media(max-width:900px){.maps2{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:380px){.maps2{grid-template-columns:1fr}}
-.mapcard{display:flex;flex-direction:column;background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--c);position:relative;overflow:hidden;height:100%}
+.mapcard{display:flex;flex-direction:column;background:var(--card);border-radius:18px;padding:16px 17px;box-shadow:var(--shadow);border-top:4px solid var(--c);position:relative;overflow:hidden;height:100%}
 .mapcard .mc-desc{flex:1}
 .mapcard:active{transform:scale(.99)}
 .mapcard .mc-lb{font-size:9.5px;letter-spacing:.16em;font-weight:800;color:var(--c)}
@@ -151,7 +152,6 @@ header:after{content:"";position:absolute;right:-80px;top:-100px;width:280px;hei
     <p class="mc-desc">酒店出门到机场的完整动线，市场、民俗园、延大、拌饭都在图上。</p>
     <div class="mc-meta"><span>5 小时 50 分</span><span>2 小时写真</span></div>
   </a>
-</div>
 
 <div class="subs" style="margin-top:10px">
   <a href="yanji-baishan-alt.html#meal" style="--c:#c0653f">
@@ -277,6 +277,7 @@ header:after{content:"";position:absolute;right:-80px;top:-100px;width:280px;hei
 </div>
 
 <div class="footer">雪场日暮 · 雪岭一场日落，延吉半日烟火<br>2026-12-01 · 各页面相互独立，可单独发送</div>
+</div>
 
 <script>
 const btn=document.getElementById('archBtn'), body=document.getElementById('archBody'), ar=document.getElementById('archAr');
