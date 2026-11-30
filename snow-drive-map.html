@@ -2,191 +2,311 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-<title>自驾路线 · 雪场日暮</title>
-<link rel="stylesheet" href="leaflet.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>自驾路线图 · 雪场日暮</title>
 <style>
-:root{
-  --ink:#1d2b26; --muted:#7a8580; --paper:#f5f0e8; --card:#fffdf9;
-  --line:#e6e0d4; --teal:#2f6b5a; --blue:#4a7fa5; --violet:#8a5fa8;
-  --coral:#c0653f; --gold:#c9a227; --shadow:0 10px 30px #14252a1a;
-}
+:root{--ink:#1d2b26;--muted:#7a8580;--paper:#f5f0e8;--card:#fffdf9;--line:#e6e0d4;--teal:#2f6b5a;--blue:#4a7fa5;--violet:#8a5fa8;--coral:#c0653f;--gold:#c9a227}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden}
-body{background:var(--paper);color:var(--ink);
-  font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;padding-bottom:24px}
+.top{max-width:900px;margin:0 auto;padding:20px 18px 4px}
+.top .k{font-size:10.5px;letter-spacing:.22em;font-weight:800;color:var(--muted)}
+.top h1{margin:6px 0 2px;font-size:27px;letter-spacing:-.03em}
+.top p{margin:0;font-size:12.5px;color:var(--muted)}
+.mapwrap{max-width:900px;margin:10px auto 0;padding:0 10px}
+svg{display:block;width:100%;height:auto}
+.pt{cursor:pointer}
+.pt circle.dot{transition:.2s}
+.pt.hl circle.dot{stroke-width:3.5}
+.pt.hl .halo{opacity:1;transform:scale(1)}
+.halo{opacity:0;transform:scale(.4);transform-origin:center;transition:.35s;transform-box:fill-box}
+.pt text{pointer-events:none}
 
-#map{position:absolute;inset:0 0 46% 0}
-.leaflet-container{background:#eef1ef;font-family:inherit}
-
-.hud{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:500;
-  display:flex;gap:7px;flex-wrap:wrap;pointer-events:none}
-.hud>*{pointer-events:auto}
-.pill{background:#ffffffd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-radius:11px;padding:7px 11px;font-size:12px;font-weight:700;color:var(--ink);
-  box-shadow:0 2px 10px #0000001a;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
-.pill small{font-weight:600;color:var(--muted);font-size:10.5px}
-.back{margin-right:auto}
-
-.sheet{position:absolute;left:0;right:0;bottom:0;height:46%;background:var(--paper);
-  border-radius:20px 20px 0 0;box-shadow:0 -6px 24px #14252a14;z-index:600;
-  display:flex;flex-direction:column}
-.sheet-head{padding:10px 18px 6px;border-bottom:1px solid var(--line);flex:0 0 auto}
-.sheet-head h1{margin:0;font-size:15px;letter-spacing:-.02em}
-.sheet-head p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
-.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
-
-.stop{background:var(--card);border-radius:14px;padding:12px 13px;margin-bottom:9px;
-  box-shadow:0 1px 3px #0000000d;border-left:3px solid var(--c,#2f6b5a);
-  transition:.15s;cursor:pointer;position:relative}
-.stop:active{transform:scale(.985)}
-.stop.on{box-shadow:0 6px 20px #14252a1f;border-left-width:5px;background:#fff}
-.stop .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.stop h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.01em}
-.stop .t{font-size:11.5px;font-weight:800;color:var(--c,#2f6b5a);white-space:nowrap;
-  font-variant-numeric:tabular-nums}
-.stop .d{margin:5px 0 0;font-size:12.5px;color:#4a5551;line-height:1.55}
+.list{max-width:900px;margin:14px auto 0;padding:0 16px}
+.sec{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--muted);margin:18px 0 8px}
+.stop{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px;border-left:3px solid var(--c,#2f6b5a);box-shadow:0 1px 3px #0000000d;transition:.15s;cursor:pointer}
+.stop:active{transform:scale(.988)}
+.stop.on{box-shadow:0 6px 20px #14252a1f;background:#fff}
+.stop .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stop h3{margin:0;font-size:14.5px;font-weight:800}
+.stop .t{font-size:11.5px;font-weight:800;color:var(--c,#2f6b5a);white-space:nowrap}
+.stop p{margin:5px 0 0;font-size:12.5px;color:#4a5551;line-height:1.55}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chip{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:#f0ece3;color:#6a7570}
-.chip.g{background:#e5f0ec;color:var(--teal)}
-.chip.y{background:#fdf0db;color:#a1791a}
-.chip.r{background:#fbe9e5;color:#a8482c}
-.chip.nav{background:var(--ink);color:#fff;text-decoration:none}
-
-.leg{display:flex;align-items:center;gap:8px;padding:2px 0 6px 6px;font-size:11px;color:var(--muted)}
-.leg .bar{width:2px;height:16px;background:var(--line);margin-left:2px}
-.leg b{color:#4a5551}
-
-.leaflet-popup-content-wrapper{border-radius:13px!important;box-shadow:0 6px 26px #0003!important;
-  font-family:inherit!important;padding:0!important}
-.leaflet-popup-content{margin:0!important;padding:11px 13px!important;font-size:12.5px!important;line-height:1.55!important}
-.leaflet-popup-content b{font-size:13.5px;display:block;margin-bottom:3px}
-.leaflet-popup-tip{box-shadow:none!important}
-.pin{background:var(--c);border:2.5px solid #fff;border-radius:50%;width:19px;height:19px;
-  box-shadow:0 2px 8px #0003;display:flex;align-items:center;justify-content:center;
-  font-size:9.5px;font-weight:800;color:#fff}
-.warnbar{background:#fff8ee;border-left:3px solid #d79445;border-radius:0 8px 8px 0;
-  padding:9px 11px;font-size:11.5px;color:#6a5648;margin-bottom:9px;line-height:1.6}
+.chip{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:#f0ece3;color:#6a7570;text-decoration:none}
+.chip.g{background:#e5f0ec;color:var(--teal)}.chip.y{background:#fdf0db;color:#a1791a}.chip.r{background:#fbe9e5;color:#a8482c}
+.chip.nav{background:var(--ink);color:#fff}
+.note{max-width:900px;margin:16px auto 0;padding:0 16px}
+.note div{font-size:12.5px;color:#6a5648;background:#fff8ee;border-left:3px solid #d79445;padding:11px 13px;border-radius:0 8px 8px 0;line-height:1.7}
+.back{position:fixed;left:14px;bottom:16px;background:#1d2b26;color:#fff;padding:9px 15px;border-radius:999px;font-size:12.5px;text-decoration:none;box-shadow:0 3px 12px #0003;z-index:99}
 </style>
 </head>
 <body>
-<div id="map"></div>
-
-<div class="hud">
-  <a class="pill back" href="plan-snow-drive.html">‹ 方案</a>
-  <span class="pill" id="total">全程 <b>约 260 km</b> <small>不含返程高速</small></span>
+<div class="top">
+  <div class="k">SELF DRIVE · 2027</div>
+  <h1>自驾路线图</h1>
+  <p>11 个停车与落脚点，对着时间线走</p>
 </div>
 
-<div class="sheet">
-  <div class="sheet-head">
-    <h1>自驾四段 · 停车与用油</h1>
-    <p>点卡片定位，图上点开可看详情</p>
-  </div>
-  <div class="scroll" id="list"></div>
+<div class="mapwrap">
+<svg id="msvg" viewBox="0 0 900 1080" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="1080" fill="#f6f2e9"/>
+
+<!-- 山地肌理 -->
+<path d="M0,560 Q170,430 330,530 Q480,620 640,520 Q780,430 900,500 L900,1080 L0,1080 Z" fill="#e9f0e9"/>
+<path d="M40,620 Q200,500 350,590 Q500,680 660,560" stroke="#d3e2d7" stroke-width="2.5" fill="none"/>
+<path d="M120,730 Q280,640 430,700" stroke="#d3e2d7" stroke-width="2" fill="none"/>
+<text x="210" y="660" font-size="14" fill="#9cb4a5" font-weight="700" letter-spacing="5">长 白 山 脉</text>
+
+<!-- 林区纹理 -->
+<g stroke="#c2d8c8" stroke-width="1.6" fill="none" opacity=".85">
+  <path d="M380,300 l-8,14 h16 z M380,314 l-10,17 h20 z"/>
+  <path d="M430,270 l-8,14 h16 z M430,284 l-10,17 h20 z"/>
+  <path d="M500,330 l-8,14 h16 z M500,344 l-10,17 h20 z"/>
+  <path d="M560,290 l-8,14 h16 z M560,304 l-10,17 h20 z"/>
+  <path d="M610,350 l-8,14 h16 z M610,364 l-10,17 h20 z"/>
+  <path d="M470,400 l-8,14 h16 z M470,414 l-10,17 h20 z"/>
+  <path d="M540,420 l-8,14 h16 z M540,434 l-10,17 h20 z"/>
+  <path d="M620,410 l-8,14 h16 z M620,424 l-10,17 h20 z"/>
+</g>
+<text x="622" y="430" font-size="10.5" fill="#a9c2b1">林区 · 手机无信号</text>
+
+<!-- 河流 -->
+<path d="M760,860 Q810,720 770,600 Q745,500 800,420" stroke="#cfe0ea" stroke-width="7" fill="none" opacity=".6"/>
+
+<!-- 路线 -->
+<path d="M150,1006 L132,952" stroke="#2f6b5a" stroke-width="4" stroke-linecap="round"/>
+<text x="48" y="1010" font-size="11.5" fill="#2f6b5a" font-weight="800">18 km · 27 min</text>
+
+<path d="M282,838 Q380,800 470,712" stroke="#4a7fa5" stroke-width="3.5" fill="none" stroke-dasharray="9,6"/>
+<text x="392" y="748" font-size="11.5" fill="#3a6a8a" font-weight="800">130 km · 约 2.5 h</text>
+
+<path d="M480,696 L470,556" stroke="#4a7fa5" stroke-width="3.5" fill="none" stroke-dasharray="9,6"/>
+<text x="490" y="628" font-size="12" fill="#3a6a8a" font-weight="800">林区弯道多</text>
+
+<path d="M498,474 Q600,360 706,168" stroke="#8a5fa8" stroke-width="3.5" fill="none"/>
+<text x="520" y="380" font-size="12.5" fill="#7a4f98" font-weight="800">110 km · 1.5 h 夜路</text>
+
+<path d="M712,168 Q800,220 852,286" stroke="#c0653f" stroke-width="2.5" fill="none" stroke-dasharray="6,5"/>
+<text x="742" y="248" font-size="11" fill="#a8552f" font-weight="800">5 km · 20 min</text>
+
+<!-- 万达放大框 -->
+<rect x="46" y="742" width="330" height="238" rx="16" fill="#ffffffcc" stroke="#cfe0d4" stroke-width="2.5" stroke-dasharray="6,5"/>
+<text x="64" y="768" font-size="10.5" fill="#8aa596" font-weight="800" letter-spacing="2">万达度假区 · 放大</text>
+<path d="M132,940 L158,872 L268,842" stroke="#ddd7c8" stroke-width="2.5" fill="none"/>
+<path d="M158,872 L262,928" stroke="#ddd7c8" stroke-width="2.5" fill="none"/>
+
+<!-- 延吉放大框 -->
+<rect x="646" y="48" width="222" height="180" rx="16" fill="#ffffffcc" stroke="#e4d6ec" stroke-width="2.5" stroke-dasharray="6,5"/>
+<text x="662" y="74" font-size="10.5" fill="#a890b8" font-weight="800" letter-spacing="2">延吉市区 · 放大</text>
+<path d="M706,166 L780,124" stroke="#ddd7c8" stroke-width="2.5" fill="none"/>
+
+<!-- 1 长白山西站 -->
+<g class="pt" data-id="s1">
+  <circle class="halo" cx="150" cy="1022" r="26" fill="#ffd97a" opacity="0"/>
+  <circle class="dot" cx="150" cy="1022" r="10" fill="#1d2b26" stroke="#fff" stroke-width="2.5"/>
+  <text x="150" y="1026" font-size="10" fill="#fff" font-weight="800" text-anchor="middle">1</text>
+  <text x="150" y="1054" font-size="12.5" fill="#1d2b26" font-weight="800" text-anchor="middle">长白山西站</text>
+  <text x="150" y="1070" font-size="10" fill="#7a8580" text-anchor="middle">11:30 取车</text>
+</g>
+
+<!-- 2 酒店 -->
+<g class="pt" data-id="s2">
+  <circle class="halo" cx="132" cy="940" r="22" fill="#ffd97a" opacity="0"/>
+  <circle class="dot" cx="132" cy="940" r="9" fill="#2f6b5a" stroke="#fff" stroke-width="2.5"/>
+  <text x="132" y="943.5" font-size="9.5" fill="#fff" font-weight="800" text-anchor="middle">2</text>
+  <text x="132" y="966" font-size="11.5" fill="#1d2b26" font-weight="800" text-anchor="middle">智选 · 车库</text>
+</g>
+
+<!-- 4 温泉 -->
+<g class="pt" data-id="s4">
+  <circle class="halo" cx="158" cy="872" r="20" fill="#ffd97a" opacity="0"/>
+  <circle class="dot" cx="158" cy="872" r="8" fill="#c9a227" stroke="#fff" stroke-width="2.5"/>
+  <text x="158" y="875.5" font-size="9" fill="#fff" font-weight="800" text-anchor="middle">4</text>
+  <text x="176" y="876" font-size="11" fill="#1d2b26" font-weight="800">温泉</text>
+</g>
+
+<!-- 3 雪具大厅 -->
+<g class="pt" data-id="s3">
+  <circle class="halo" cx="268" cy="842" r="22" fill="#ffd97a" opacity="0"/>
+  <circle class="dot" cx="268" cy="842" r="9" fill="#4a7fa5" stroke="#fff" stroke-width="2.5"/>
+  <text x="268" y="845.5" font-size="9.5" fill="#fff" font-weight="800" text-anchor="middle">3</text>
+  <text x="286" y="838" font-size="11.5" fill="#1d2b26" font-weight="800">雪具大厅</text>
+  <text x="286" y="853" font-size="9.5" fill="#7a8580">停车免费</text>
+</g>
+
+<!-- 5 小镇 -->
+<g class="pt" data-id="s5">
+  <circle class="halo" cx="262" cy="928" r="20" fill="#ffd97a" opacity="0"/>
+  <circle class="dot" cx="262" cy="928" r="8" fill="#c0653f" stroke="#fff" stroke-width="2.5"/>
+  <text x="262" y="931.5" font-size="9" fill="#fff" font-weight="800" text-anchor="middle">5</text>
+  <text x="280" y="932" font-size="11" fill="#1d2b26" font-weight="800">小镇</text>
+</g>
+
+<!-- 6 二道白河 -->
+<g class="pt" data-id="s6">
+  <circle class="halo" cx="480" cy="700" r="22" fill="#ffd97a" opacity="0"/>
+  <circle class="dot" cx="480" cy="700" r="9" fill="#7a8580" stroke="#fff" stroke-width="2.5"/>
+  <text x="480" y="703.5" font-size="9.5" fill="#fff" font-weight="800" text-anchor="middle">6</text>
+  <text x="498" y="704" font-size="12" fill="#1d2b26" font-weight="800">二道白河</text>
+  <text x="498" y="719" font-size="9.5" fill="#7a8580">最后加油</text>
+</g>
+
+<!-- 7 雪岭山门 -->
+<g class="pt" data-id="s7">
+  <circle class="halo" cx="470" cy="556" r="22" fill="#ffd97a" opacity="0"/>
+  <circle class="dot" cx="470" cy="556" r="9" fill="#4a7fa5" stroke="#fff" stroke-width="2.5"/>
+  <text x="470" y="559.5" font-size="9.5" fill="#fff" font-weight="800" text-anchor="middle">7</text>
+  <text x="452" y="552" font-size="11.5" fill="#1d2b26" font-weight="800" text-anchor="end">雪岭山门</text>
+  <text x="452" y="567" font-size="9.5" fill="#7a8580" text-anchor="end">15:00 停车</text>
+</g>
+
+<!-- 8 观景点 -->
+<g class="pt" data-id="s8">
+  <circle class="halo" cx="498" cy="474" r="26" fill="#ffd97a" opacity="0"/>
+  <circle class="dot" cx="498" cy="474" r="10" fill="#8a5fa8" stroke="#fff" stroke-width="2.5"/>
+  <text x="498" y="478" font-size="10" fill="#fff" font-weight="800" text-anchor="middle">8</text>
+  <text x="516" y="466" font-size="12.5" fill="#1d2b26" font-weight="800">观景点</text>
+  <text x="516" y="481" font-size="9.5" fill="#7a8580">16:10 日落</text>
+</g>
+
+<!-- 9 民宿 -->
+<g class="pt" data-id="s9">
+  <circle class="halo" cx="706" cy="166" r="22" fill="#ffd97a" opacity="0"/>
+  <circle class="dot" cx="706" cy="166" r="9" fill="#8a5fa8" stroke="#fff" stroke-width="2.5"/>
+  <text x="706" y="169.5" font-size="9.5" fill="#fff" font-weight="800" text-anchor="middle">9</text>
+  <text x="706" y="190" font-size="11.5" fill="#1d2b26" font-weight="800" text-anchor="middle">如家艾扉</text>
+</g>
+
+<!-- 10 水上市场 -->
+<g class="pt" data-id="s10">
+  <circle class="halo" cx="780" cy="124" r="20" fill="#ffd97a" opacity="0"/>
+  <circle class="dot" cx="780" cy="124" r="8" fill="#62aa91" stroke="#fff" stroke-width="2.5"/>
+  <text x="780" y="127.5" font-size="9" fill="#fff" font-weight="800" text-anchor="middle">10</text>
+  <text x="798" y="128" font-size="10.5" fill="#1d2b26" font-weight="800">市场</text>
+</g>
+
+<!-- 11 机场 -->
+<g class="pt" data-id="s11">
+  <circle class="halo" cx="858" cy="292" r="24" fill="#ffd97a" opacity="0"/>
+  <circle class="dot" cx="858" cy="292" r="10" fill="#c0653f" stroke="#fff" stroke-width="2.5"/>
+  <text x="858" y="296" font-size="10" fill="#fff" font-weight="800" text-anchor="middle">11</text>
+  <text x="858" y="318" font-size="11.5" fill="#a8552f" font-weight="800" text-anchor="middle">朝阳川机场</text>
+  <text x="858" y="333" font-size="9.5" fill="#7a8580" text-anchor="middle">14:10 还车</text>
+</g>
+
+<!-- 图例 -->
+<g transform="translate(596,780)">
+  <rect width="276" height="192" rx="12" fill="#ffffffd9" stroke="#e0dbd0"/>
+  <text x="16" y="26" font-size="11.5" font-weight="800" fill="#1d2b26">图例</text>
+  <circle cx="24" cy="50" r="6" fill="#2f6b5a"/><text x="40" y="54" font-size="11" fill="#4a5551">住宿 · 停车</text>
+  <circle cx="24" cy="74" r="6" fill="#4a7fa5"/><text x="40" y="78" font-size="11" fill="#4a5551">雪场 · 雪岭</text>
+  <circle cx="24" cy="98" r="6" fill="#c0653f"/><text x="40" y="102" font-size="11" fill="#4a5551">餐饮 · 机场</text>
+  <circle cx="24" cy="122" r="6" fill="#8a5fa8"/><text x="40" y="126" font-size="11" fill="#4a5551">日落 · 落脚</text>
+  <line x1="16" y1="150" x2="44" y2="150" stroke="#4a7fa5" stroke-width="3" stroke-dasharray="7,4"/>
+  <text x="52" y="154" font-size="11" fill="#4a5551">林区路段</text>
+  <line x1="16" y1="174" x2="44" y2="174" stroke="#8a5fa8" stroke-width="3"/>
+  <text x="52" y="178" font-size="11" fill="#4a5551">夜路</text>
+</g>
+</svg>
 </div>
 
-<script src="leaflet.js"></script>
+<div class="list">
+<div class="sec">1/1 周五 · 进山与首滑</div>
+
+<div class="stop" data-id="s1" style="--c:#1d2b26">
+  <div class="r"><h3>1 · 长白山西站</h3><span class="t">11:30</span></div>
+  <p>站前送车点取车。验车拍四角视频，摸胎面确认雪地胎，看玻璃水是不是 -40℃。</p>
+  <div class="chips"><span class="chip r">雪地胎必查</span><span class="chip">GS3 ¥700</span><a class="chip nav" href="https://uri.amap.com/marker?position=127.481331,42.189374&name=长白山西站" target="_blank" rel="noopener">导航 ↗</a></div>
+</div>
+
+<div class="stop" data-id="s2" style="--c:#2f6b5a">
+  <div class="r"><h3>2 · 万达智选假日</h3><span class="t">12:00</span></div>
+  <p>18 km / 27 分钟。地下车库报房号免费，行李先上楼。之后两天车基本不动。</p>
+  <div class="chips"><span class="chip g">车库免费</span><span class="chip">住 2 晚</span></div>
+</div>
+
+<div class="stop" data-id="s3" style="--c:#4a7fa5">
+  <div class="r"><h3>3 · 雪具大厅 / 雪场</h3><span class="t">13:30</span></div>
+  <p>酒店步行 1.2 km 或坐穿梭巴士。停车场在雪具大厅旁，免费。当晚把雪具租好。</p>
+  <div class="chips"><span class="chip g">停车免费</span><span class="chip">雪票 1/2</span></div>
+</div>
+
+<div class="stop" data-id="s4" style="--c:#c9a227">
+  <div class="r"><h3>4 · 汉拿山温泉</h3><span class="t">17:00</span></div>
+  <p>套餐含。滑完先拉伸 15 分钟再下水，泡 40 分钟。出来别马上走到室外。</p>
+  <div class="chips"><span class="chip g">套餐含</span><span class="chip y">先拉伸</span></div>
+</div>
+
+<div class="stop" data-id="s5" style="--c:#c0653f">
+  <div class="r"><h3>5 · 度假小镇</h3><span class="t">18:30</span></div>
+  <p>晚餐。铁锅炖、烤肉、朝鲜族菜都有。第一晚吃点热的带汤的，第二天腿不酸。</p>
+  <div class="chips"><span class="chip">步行 14 分钟</span></div>
+</div>
+
+<div class="sec">1/2 周六 · 雪岭日落</div>
+
+<div class="stop" data-id="s6" style="--c:#7a8580">
+  <div class="r"><h3>6 · 二道白河</h3><span class="t">途经</span></div>
+  <p>万达到此约 60 km。进林区前最后一个加油点——<b>油不满就在这加</b>，雪岭一带没有加油站。</p>
+  <div class="chips"><span class="chip y">最后加油</span><span class="chip">12:30 出发后约 1 小时到</span></div>
+</div>
+
+<div class="stop" data-id="s7" style="--c:#4a7fa5">
+  <div class="r"><h3>7 · 雪岭山门</h3><span class="t">15:00</span></div>
+  <p>停车场在门口，免费，容量小，元旦可能停满。换装上山约 40 分钟，别迟到。</p>
+  <div class="chips"><span class="chip g">停车免费</span><span class="chip r">车位少</span></div>
+</div>
+
+<div class="stop" data-id="s8" style="--c:#8a5fa8">
+  <div class="r"><h3>8 · 观景点</h3><span class="t">16:10</span></div>
+  <p>日落 16:00—16:15，16:30 全黑。看完立刻下山，17:20 发车去延吉。</p>
+  <div class="chips"><span class="chip g">日落窗口 20 分</span><span class="chip r">下山赶时间</span></div>
+</div>
+
+<div class="stop" data-id="s9" style="--c:#8a5fa8">
+  <div class="r"><h3>9 · 延吉如家艾扉</h3><span class="t">18:50</span></div>
+  <p>雪岭到此 110 km / 1.5 小时夜路。楼下路边车位不固定，晚了可能没位，先卸行李再找位。</p>
+  <div class="chips"><span class="chip r">夜路</span><span class="chip y">车位不固定</span></div>
+</div>
+
+<div class="sec">1/3 周日 · 返程</div>
+
+<div class="stop" data-id="s10" style="--c:#62aa91">
+  <div class="r"><h3>10 · 水上市场</h3><span class="t">09:00</span></div>
+  <p>酒店步行可达。打糕、米肠、辣白菜，买点带回家。车留在酒店楼下不动。</p>
+  <div class="chips"><span class="chip">步行</span></div>
+</div>
+
+<div class="stop" data-id="s11" style="--c:#c0653f">
+  <div class="r"><h3>11 · 朝阳川机场</h3><span class="t">14:10</span></div>
+  <p>市区 5 km / 20 分钟。<b>还车前在市区加满油</b>，机场附近加油站要绕 2 公里。14:30 前还完。</p>
+  <div class="chips"><span class="chip r">14:30 截止</span><span class="chip y">市区加满</span><a class="chip nav" href="https://uri.amap.com/marker?position=129.451200,42.882600&name=延吉朝阳川国际机场" target="_blank" rel="noopener">导航 ↗</a></div>
+</div>
+</div>
+
+<div class="note">
+<div><b>图中的放大框</b>：万达度假区和延吉市区两点太密，用了虚线框把内部点位拉开画。实际距离看边上标的公里数，别按图面比例估。</div>
+</div>
+
+<a class="back" href="plan-snow-drive.html">← 返回自驾方案</a>
+
 <script>
-const STOPS = [
-  {id:'station', c:'#1d2b26', n:'长白山西站', lat:42.1894, lng:127.4813, t:'1/1 11:30',
-   d:'站前送车点取车。验车拍四角视频，确认雪地胎、-40℃ 玻璃水。',
-   chips:[['取车','g'],['GS3 ¥700',''],['雪地胎必查','r']],
-   nav:'https://uri.amap.com/marker?position=127.481331,42.189374&name=长白山西站'},
-  {id:'wanda', c:'#2f6b5a', n:'万达假日智选', lat:42.1063, lng:127.4963, t:'1/1 12:00',
-   d:'18 km / 27 分钟。地下车库报房号免费。行李放下、车停好，之后两天都在步行圈内。',
-   chips:[['停车免费','g'],['住 2 晚',''],['雪场 1.2 km','']],
-   nav:'https://uri.amap.com/marker?position=127.496277,42.106282&name=万达国际度假区'},
-  {id:'erdao', c:'#7a8580', n:'二道白河', lat:42.2950, lng:128.0470, t:'途经',
-   d:'万达到此约 60 km。进林区前最后一个加油点，油不满就这里加。',
-   chips:[['加油','y'],['最后补给','']],
-   nav:'https://uri.amap.com/marker?position=128.0470,42.2950&name=二道白河'},
-  {id:'xueling', c:'#4a7fa5', n:'雪岭', lat:42.4700, lng:127.9000, t:'1/1 16:10',
-   d:'日落 16:00—16:15，16:30 全黑。山门到观景点 40 分钟，15:30 前必须上山。',
-   chips:[['日落','g'],['停车免费',''],['坐标待核实','r']],
-   nav:'https://uri.amap.com/search?keyword=长白山雪岭&city=延边'},
-  {id:'yanji', c:'#8a5fa8', n:'延吉如家艾扉', lat:42.9052, lng:129.5147, t:'1/2 18:50',
-   d:'雪岭到此 110 km / 1.5 小时夜路。楼下路边车位，不固定，晚到可能没位。',
-   chips:[['夜路','r'],['路边车位','y']],
-   nav:'https://uri.amap.com/marker?position=129.514710,42.905200&name=如家艾扉酒店延吉延边大学西市场店'},
-  {id:'airport', c:'#c0653f', n:'朝阳川机场', lat:42.8826, lng:129.4512, t:'1/3 14:10',
-   d:'市区 5 km / 20 分钟。还车区在航站楼旁，验车退押金约 20 分钟。市区先加满油。',
-   chips:[['14:30 还车','r'],['加油在市区','y']],
-   nav:'https://uri.amap.com/marker?position=129.451200,42.882600&name=延吉朝阳川国际机场'}
-];
-
-const LEGS = [
-  {from:'station', to:'wanda', c:'#2f6b5a', label:'18 km · 27 min', path:'M'},
-  {from:'wanda', to:'xueling', c:'#4a7fa5', label:'130 km · 2—2.5 h', via:'erdao'},
-  {from:'xueling', to:'yanji', c:'#8a5fa8', label:'110 km · 1.5 h'},
-  {from:'yanji', to:'airport', c:'#c0653f', label:'5 km · 20 min'}
-];
-
-// 高德瓦片，国内速度稳
-const map = L.map('map',{zoomControl:false,attributionControl:false});
-const BOUNDS=[[42.06,127.40],[42.96,129.58]];
-L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',
-  {subdomains:'1234',maxZoom:18}).addTo(map);
-L.control.zoom({position:'bottomright'}).addTo(map);
-
-const byId = {};
-const markers = {};
-
-STOPS.forEach((s,i)=>{
-  byId[s.id]=s;
-  const icon = L.divIcon({className:'',iconSize:[19,19],iconAnchor:[9.5,9.5],
-    html:`<div class="pin" style="--c:${s.c}">${i+1}</div>`});
-  const m = L.marker([s.lat,s.lng],{icon}).addTo(map);
-  m.bindPopup(`<b>${s.n}</b>${s.t}　${s.d}`);
-  m.on('click',()=>highlight(s.id));
-  markers[s.id]=m;
-});
-
-map.fitBounds(BOUNDS,{paddingTopLeft:[24,64],paddingBottomRight:[24,24]});
-
-LEGS.forEach(l=>{
-  const a=byId[l.from], b=byId[l.to];
-  const pts = l.via ? [[a.lat,a.lng],[byId[l.via].lat,byId[l.via].lng],[b.lat,b.lng]]
-                    : [[a.lat,a.lng],[b.lat,b.lng]];
-  L.polyline(pts,{color:l.c,weight:4,opacity:.85,dashArray:l.via?'9,6':null,lineCap:'round'}).addTo(map);
-});
-
-// 时间轴
-const list=document.getElementById('list');
-STOPS.forEach((s,i)=>{
-  const el=document.createElement('div');
-  el.className='stop'; el.style.setProperty('--c',s.c); el.dataset.id=s.id;
-  el.innerHTML=`<div class="row"><h3>${s.n}</h3><span class="t">${s.t}</span></div>
-    <p class="d">${s.d}</p>
-    <div class="chips">${s.chips.map(([t,k])=>`<span class="chip ${k}">${t}</span>`).join('')}
-    <a class="chip nav" href="${s.nav}" target="_blank" rel="noopener">导航 ↗</a></div>`;
-  el.addEventListener('click',e=>{
-    if(e.target.tagName==='A') return;
-    focus(s.id);
-  });
-  list.appendChild(el);
-  if(i<STOPS.length-1 && LEGS[i]){
-    const lg=document.createElement('div');
-    lg.className='leg';
-    lg.innerHTML=`<span class="bar"></span><b>${LEGS[i].label}</b>`;
-    list.appendChild(lg);
-  }
-});
-
-let active=null;
-function highlight(id){
-  if(active) active.classList.remove('on');
-  active=document.querySelector(`.stop[data-id="${id}"]`);
-  if(active){active.classList.add('on');active.scrollIntoView({behavior:'smooth',block:'center'})}
+const pts=document.querySelectorAll('.pt'), stops=document.querySelectorAll('.stop');
+function setActive(id,scroll){
+  pts.forEach(p=>p.classList.toggle('hl',p.dataset.id===id));
+  stops.forEach(s=>s.classList.toggle('on',s.dataset.id===id));
+  if(scroll){const el=document.querySelector('.stop[data-id="'+id+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
 }
-function focus(id){
-  const s=byId[id];
-  map.flyTo([s.lat,s.lng],11,{duration:.8});
-  markers[id].openPopup();
-  highlight(id);
-}
-
-// 桌面/大屏加个提示
-if(window.innerWidth>900){document.querySelector('.hud').style.maxWidth='520px'}
+pts.forEach(p=>p.addEventListener('click',()=>{
+  const id=p.dataset.id; setActive(id,true);
+  document.querySelector('#msvg').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+stops.forEach(s=>s.addEventListener('click',e=>{
+  if(e.target.tagName==='A')return;
+  setActive(s.dataset.id,false);
+  const t=document.querySelector('.pt[data-id="'+s.dataset.id+'"]');
+  if(t){const y=t.getBoundingClientRect().top+window.scrollY-120;
+    window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+}));
 </script>
 </body>
 </html>
