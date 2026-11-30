@@ -19,7 +19,7 @@ header:after{content:"";position:absolute;right:-80px;top:-100px;width:280px;hei
 .stamp{position:absolute;right:24px;bottom:26px;border:1px solid #e9bd6480;color:var(--gold);padding:10px;border-radius:50%;font-size:10px;text-align:center;transform:rotate(8deg);line-height:1.3}
 
 /* 主推方案 · 大卡 */
-.main-plan{display:block;background:linear-gradient(150deg,#0f2f45,#1b4a6b 55%,#2e7d96);color:#fff;border-radius:24px;padding:26px 24px 24px;box-shadow:0 18px 50px #13242b40;position:relative;overflow:hidden;margin-bottom:14px}
+.main-plan{display:block;background:linear-gradient(150deg,#231a33,#4d3468 55%,#8a5fa8);color:#fff;border-radius:24px;padding:26px 24px 24px;box-shadow:0 18px 50px #13242b40;position:relative;overflow:hidden;margin-bottom:14px}
 .main-plan:after{content:"";position:absolute;right:-70px;top:-90px;width:240px;height:240px;border:1px solid #ffffff26;border-radius:50%;box-shadow:0 0 0 28px #ffffff08}
 .main-plan .tagline{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.16em;background:#e9bd64;color:#3a2d0e;border-radius:99px;padding:5px 12px;margin-bottom:14px}
 .main-plan h2{margin:0 0 8px;font-size:clamp(28px,7vw,38px);letter-spacing:-.04em;font-weight:800;line-height:1.1}
@@ -75,9 +75,11 @@ header:after{content:"";position:absolute;right:-80px;top:-100px;width:280px;hei
 .alt-plan .ap-stats b{color:#fff;font-size:13px;margin-right:2px}
 .alt-plan .ap-go{display:inline-block;margin-top:15px;background:#fff;color:#4a2f66;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:800}
 
-.maps2{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:10px}
-@media(max-width:700px){.maps2{grid-template-columns:1fr}}
-.mapcard{display:block;background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--c);position:relative;overflow:hidden}
+.maps2{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:10px}
+@media(max-width:900px){.maps2{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.maps2{grid-template-columns:1fr}}
+.mapcard{display:flex;flex-direction:column;background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--c);position:relative;overflow:hidden;height:100%}
+.mapcard .mc-desc{flex:1}
 .mapcard:active{transform:scale(.99)}
 .mapcard .mc-lb{font-size:9.5px;letter-spacing:.16em;font-weight:800;color:var(--c)}
 .mapcard h3{margin:6px 0 2px;font-size:20px;font-weight:800;letter-spacing:-.03em}
@@ -100,12 +102,12 @@ header:after{content:"";position:absolute;right:-80px;top:-100px;width:280px;hei
 <a class="main-plan" href="yanji-baishan-alt.html">
   <span class="tagline">主方案 · MAIN</span>
   <h2>雪场日暮</h2>
-  <p class="sub">12/31 晚班机飞沈阳，机场睡一整晚。<b style="color:#ffd9a8">1/1 早班高铁进山</b>，中午到店，下午就上雪道，晚上泡温泉吃炖菜。<b style="color:#ffd9a8">1/2 滑到中午，下午开车上雪岭看日落</b>，天黑后到延吉住。1/3 在延吉逛市场、拍写真、吃拌饭，15:30 直飞深圳，<b style="color:#ffd9a8">当晚 22:30 到家</b>。</p>
+  <p class="sub">12/31 晚班机飞沈阳，机场睡一整晚。<b style="color:#ffd9a8">1/1 早班高铁进山</b>，中午到店，下午就上雪道，晚上泡温泉吃炖菜。<b style="color:#ffd9a8">1/2 上午滑到 10:45，下午包车去雪岭</b>，看林海和驯鹿，天黑后到延吉住。1/3 在延吉逛市场、拍写真、吃拌饭，15:30 直飞深圳，<b style="color:#ffd9a8">当晚 22:30 到家</b>。</p>
   <div class="stats">
     <div><strong>1+1</strong><span>万达 / 延吉</span></div>
     <div><strong>6.5h</strong><span>滑雪时长</span></div>
-    <div><strong>雪岭</strong><span>日落</span></div>
-    <div><strong>¥15,866</strong><span>2 人起</span></div>
+    <div><strong>雪岭</strong><span>林海 · 驯鹿</span></div>
+    <div><strong>¥16,788</strong><span>2 人起</span></div>
   </div>
   <span class="go">查看完整方案 →</span>
 </a>
@@ -182,7 +184,7 @@ header:after{content:"";position:absolute;right:-80px;top:-100px;width:280px;hei
   <a class="item" href="yanji-baishan-alt.html#budget" style="--c:#9b8ec4">
     <h3>预算明细</h3>
     <p>按单人 / 2 人两列拆分，含机票、住宿、高铁、餐饮、装备。</p>
-    <div class="meta"><span>人均 ¥7,233 · 2 人 ¥15,866</span></div>
+    <div class="meta"><span>人均 ¥7,233 · 2 人 ¥16,788</span></div>
   </a>
   <a class="item" href="yanji-baishan-alt.html#book" style="--c:#ef755b">
     <h3>预约清单</h3>
