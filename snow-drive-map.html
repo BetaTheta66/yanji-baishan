@@ -57,7 +57,9 @@ body{background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkM
 .marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:#2f6b5a55!important}
 .marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{
   background:#2f6b5a!important;color:#fff!important;font-weight:800!important;
-  font-family:inherit!important;box-shadow:0 2px 8px #0004}
+  font-family:inherit!important;box-shadow:0 2px 8px #0004;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100%!important;border-radius:50%!important;line-height:1!important}
 </style>
 </head>
 <body>
@@ -181,7 +183,8 @@ LEGS.forEach(([f,t,c,dash])=>{
     {color:c,weight:3.5,opacity:.8,dashArray:dash?'8,6':null,lineCap:'round'}).addTo(map);
 });
 
-map.fitBounds([[42.075,127.43],[42.93,129.54]],{paddingTopLeft:[20,58],paddingBottomRight:[20,20]});
+map.fitBounds([[42.06,127.42],[42.95,129.56]],{paddingTopLeft:[16,56],paddingBottomRight:[16,16],maxZoom:11});
+map.on('click',()=>{});
 
 const list=document.getElementById('list');
 let lastDay='';
