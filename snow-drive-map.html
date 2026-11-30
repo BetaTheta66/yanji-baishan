@@ -122,8 +122,8 @@ const LEGS = [
 ];
 
 // 高德瓦片，国内速度稳
-const map = L.map('map',{zoomControl:false,attributionControl:false})
-  .setView([42.35,128.4],8);
+const map = L.map('map',{zoomControl:false,attributionControl:false});
+const BOUNDS=[[42.06,127.40],[42.96,129.58]];
 L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',
   {subdomains:'1234',maxZoom:18}).addTo(map);
 L.control.zoom({position:'bottomright'}).addTo(map);
@@ -140,6 +140,8 @@ STOPS.forEach((s,i)=>{
   m.on('click',()=>highlight(s.id));
   markers[s.id]=m;
 });
+
+map.fitBounds(BOUNDS,{paddingTopLeft:[24,64],paddingBottomRight:[24,24]});
 
 LEGS.forEach(l=>{
   const a=byId[l.from], b=byId[l.to];
