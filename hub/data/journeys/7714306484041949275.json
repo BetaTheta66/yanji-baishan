@@ -1,6 +1,6 @@
 {
   "budget": {
-    "actualConfirmedTotal": 498,
+    "actualConfirmedTotal": 713.0,
     "currency": "CNY",
     "note": "逐项从现有预算导入；仅有明确订单实付的金额进入已确认实付，不把所有估价当作付款。",
     "rows": [
@@ -207,7 +207,7 @@
           "name": "全季酒店(沈阳北站北广场)",
           "navigationUrl": "https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%28%E6%B2%88%E9%98%B3%E5%8C%97%E7%AB%99%E5%8C%97%E5%B9%BF%E5%9C%BA%29",
           "nextDay": true,
-          "note": "已预约机场接送机（舒适·2人，桃仙T3→昆山东路28号国源大厦B座，12/31 23:50，单号 [已隐藏]）；落地取行李约00:15，约01:30入住；对面即高铁站步行约3分钟，安静可睡",
+          "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "",
           "sourceOrder": 2,
           "sourceTime": "01:30",
@@ -235,7 +235,7 @@
           },
           "name": "全季酒店(沈阳北站北广场)",
           "navigationUrl": "https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E9%85%92%E5%BA%97%28%E6%B2%88%E9%98%B3%E5%8C%97%E7%AB%99%E5%8C%97%E5%B9%BF%E5%9C%BA%29",
-          "note": "【已定】多睡会儿·不吃早餐；08:40起床，09:00出门步行约3分钟到沈阳北站，安检后09:11发车",
+          "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "",
           "sourceOrder": 0,
           "sourceTime": "08:40",
@@ -285,7 +285,7 @@
           },
           "name": "长白山万达智选假日酒店",
           "navigationUrl": "https://uri.amap.com/search?keyword=%E9%95%BF%E7%99%BD%E5%B1%B1%E4%B8%87%E8%BE%BE%E6%99%BA%E9%80%89%E5%81%87%E6%97%A5%E9%85%92%E5%BA%97",
-          "note": "到站11:05后至酒店（约30-40min）：放置行李、登记入住、办理雪卡；订房 https://a.feizhu.com/4E3Prv；小红书攻略 https://xhslink.cn/o/hTCfxW6Kbq",
+          "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "",
           "sourceOrder": 2,
           "sourceTime": "",
@@ -980,7 +980,7 @@
           "endTime": "",
           "id": "ev-efdb70a3a7cd4e4c0bae",
           "name": "打车去延吉西站",
-          "note": "距午餐地约23min，13:53 前到站候车，等 C1348",
+          "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "",
           "sourceOrder": 7,
           "sourceTime": "13:30",
@@ -1005,7 +1005,7 @@
             "longitude": 125.70023,
             "name": "龙嘉站"
           },
-          "name": "C1348 延吉西 → 龙嘉",
+          "name": "K7658 延吉西 → 龙嘉",
           "navigationUrl": "https://uri.amap.com/search?keyword=%E9%BE%99%E5%98%89%E7%AB%99",
           "note": "2h24m；购票 延吉西→龙嘉 1/3 https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&fs=延吉西&ts=龙嘉&date=2027-01-03；到龙嘉后地下连廊步行10-15分钟到T2",
           "sourceEndTime": "17:17",
@@ -1013,7 +1013,7 @@
           "sourceTime": "14:53",
           "sourceType": "202",
           "time": "14:53",
-          "transportCode": "C1348",
+          "transportCode": "K7658",
           "type": "transport",
           "warnings": []
         },
@@ -1068,6 +1068,24 @@
       "at": "2026-12-22T08:24:31+08:00",
       "modified": 0,
       "removed": 44
+    },
+    {
+      "added": 0,
+      "at": "2026-12-22T15:57:01+08:00",
+      "modified": 1,
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "at": "2026-12-22T16:05:54+08:00",
+      "modified": 3,
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "at": "2026-12-22T16:07:36+08:00",
+      "modified": 1,
+      "removed": 0
     }
   ],
   "id": "pi-7714306484041949275",
@@ -1133,24 +1151,24 @@
       "status": "booked"
     },
     {
-      "amount": 498,
+      "amount": 498.0,
       "amountType": "actual",
       "date": "2027-01-01",
       "id": "ord-rail-out",
       "kind": "train",
       "name": "T8135 去程车票",
-      "note": "按已付款订单核验，¥249×2",
+      "note": "已付款；¥249×2，04车 11D/11F（座位仅私有）",
       "quantity": 2,
       "status": "booked"
     },
     {
-      "amount": null,
-      "amountType": "actual_unknown",
+      "amount": 215.0,
+      "amountType": "actual",
       "date": "2027-01-03",
       "id": "ord-rail-in",
       "kind": "train",
-      "name": "C1348 回程车票",
-      "note": "12/20 确认已购；票价和席位尚未另行确认",
+      "name": "K7658 回程车票",
+      "note": "12/20 已付款；¥107.5×2，08车 06F/05F（座位仅私有）",
       "quantity": 2,
       "status": "booked"
     },
@@ -1178,7 +1196,7 @@
     }
   ],
   "region": "沈阳 · 长白山 · 延吉 · 长春",
-  "revision": "0431d9ee127a6aaa6bd2726bc02346850801e19cca02372da087db05a7d0423f",
+  "revision": "3bc352c54fb10dc79caa7ae7c60a59698d6419bf1f0cb8770fc41cc526c05d50",
   "route": [
     "深圳",
     "沈阳",
@@ -1203,20 +1221,20 @@
     "journeyId": "7714306484041949275",
     "kind": "pitravel",
     "label": "圆周旅迹实时数据 + 已确认订单校正",
-    "lastFetched": "2026-12-22T08:24:31+08:00",
+    "lastFetched": "2026-12-22T16:07:36+08:00",
     "shareUrl": "https://www.pitravel.cn/web/journey/detail/7714306484041949275",
-    "sourceRevision": "a0ffc1fbbdfabef92a9706449d1741955c2e74a31fa47f631c9121c352b2767b",
+    "sourceRevision": "2de3a7cafb58385de77bc132608ecf3d94feefc16c6a537eab3acaa504ff4688",
     "updated": 1797751700000
   },
   "start": "2026-12-31",
   "status": "planning",
   "sync": {
     "calendar": {
-      "at": "2026-12-22T08:38:23+08:00",
+      "at": "2026-12-22T16:08:11+08:00",
       "status": "success"
     },
     "feishu": {
-      "at": "2026-12-22T08:38:23+08:00",
+      "at": "2026-12-22T16:08:11+08:00",
       "status": "success"
     },
     "github": {
@@ -1224,7 +1242,7 @@
       "status": "published_snapshot"
     },
     "journey": {
-      "at": "2026-12-22T08:24:31+08:00",
+      "at": "2026-12-22T16:07:36+08:00",
       "status": "success"
     }
   },
