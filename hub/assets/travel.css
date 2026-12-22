@@ -239,3 +239,12 @@ section{scroll-margin-top:66px;margin:34px 0}
 .gz-note{border-top:1px solid var(--line);padding:11px 0}.gz-note:first-of-type{border-top:0;padding-top:0}
 .gz-note b{display:block;font-size:13px;margin-bottom:3px}.gz-note p{margin:0;font-size:12px;color:var(--muted);line-height:1.7}
 @media(max-width:620px){.gz-ev{grid-template-columns:52px 1fr}.gz-dayhead h3{font-size:20px}}
+/* Route map + long-form field notes */
+.gz-routebox{background:var(--card);border-radius:18px;padding:10px;box-shadow:var(--shadow);overflow-x:auto}
+.gz-routebox svg{display:block;width:100%;height:auto;min-width:620px}
+.gz-guides{display:grid;grid-template-columns:1fr;gap:12px}
+.gz-guide{border-left-width:4px;padding:18px 19px}
+.gz-guide ul{margin:9px 0 12px;padding-left:19px;color:var(--muted);font-size:12.5px;line-height:1.78}
+.gz-guide li{margin-bottom:5px}
+.gz-guide .gz-link{display:inline-block;font-size:11.5px}
+@media(max-width:620px){.gz-routebox{padding:6px}.gz-guide{padding:16px 15px}}
