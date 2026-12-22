@@ -372,3 +372,15 @@ section{scroll-margin-top:66px;margin:34px 0}
 .dz-spotlinks{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}
 .dz-spotlinks a{font-size:11px;font-weight:800;color:#24726c}
 @media(max-width:720px){.dz-atlas{grid-template-columns:1fr}.dz-atlas-card{padding:14px 15px}.dz-mapspots{grid-template-columns:1fr}}
+
+/* --- Reader voices: short, first-hand notes in margin-quote style --- */
+.dz-voices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:4px 0 15px}
+.dz-voice{background:#fff9ef;border-left:3px solid #ef755b;border-radius:0 10px 10px 0;padding:11px 13px;min-width:0}
+.dz-voice:nth-child(2){background:#f1f7f5;border-left-color:#4a7fa5}
+.dz-voice p{margin:0;font-size:12px;line-height:1.74;color:#4e5654}
+.dz-by{display:block;margin-top:6px;font-size:10px;line-height:1.5;color:#8a8178}
+.dz-truths{margin:13px 0 0;background:#f9efe1;border-radius:14px;padding:13px 15px}
+.dz-truths .lbl{font-size:10.5px;letter-spacing:.12em;color:#b46443;font-weight:800}
+.dz-truths ul{margin:6px 0 0;padding-left:18px}
+.dz-truths li{font-size:12px;line-height:1.75;color:#66544a;margin-bottom:4px}
+@media(max-width:680px){.dz-voices{grid-template-columns:1fr}}
