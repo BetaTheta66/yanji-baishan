@@ -2,7 +2,7 @@
   "budget": {
     "actualConfirmedTotal": 713.0,
     "currency": "CNY",
-    "note": "逐项从现有预算导入；仅有明确订单实付的金额进入已确认实付，不把所有估价当作付款。",
+    "note": "历史预算含淘汰酒店套餐；仅归档，当前正文不展示总额。必要费用逐项待核。",
     "rows": [
       {
         "id": "budget-1",
@@ -245,6 +245,8 @@
           "warnings": []
         },
         {
+          "absoluteEnd": "2027-01-01T11:21:00+08:00",
+          "absoluteStart": "2027-01-01T09:27:00+08:00",
           "authority": "confirmed_order",
           "bookingStatus": "booked",
           "date": "2027-01-01",
@@ -260,18 +262,15 @@
           },
           "name": "T8135 沈阳北 → 长白山西",
           "navigationUrl": "https://uri.amap.com/search?keyword=%E9%95%BF%E7%99%BD%E5%B1%B1%E8%A5%BF%E7%AB%99",
-          "note": "1h54m，车上补觉，核对站名；购票 沈阳北→长白山西 1/1 https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&fs=沈阳北&ts=长白山西&date=2027-01-01",
-          "sourceEndTime": "11:05",
+          "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
+          "sourceEndTime": "11:21",
           "sourceOrder": 1,
-          "sourceTime": "09:11",
+          "sourceTime": "09:27",
           "sourceType": "202",
           "time": "09:27",
           "transportCode": "T8135",
           "type": "transport",
-          "warnings": [
-            "上游时刻 09:11 与已购订单 09:27 不同，采用已购订单",
-            "上游时刻 11:05 与已购订单 11:21 不同，采用已购订单"
-          ]
+          "warnings": []
         },
         {
           "date": "2027-01-01",
@@ -279,12 +278,12 @@
           "id": "ev-62db82c5349000eb1bd4",
           "location": {
             "coordinateType": "GCJ02",
-            "latitude": 42.094589,
-            "longitude": 127.506053,
-            "name": "长白山万达智选假日酒店"
+            "latitude": 42.1509,
+            "longitude": 127.512651,
+            "name": "星程酒店(长白山西景区游客中心店)"
           },
-          "name": "长白山万达智选假日酒店",
-          "navigationUrl": "https://uri.amap.com/search?keyword=%E9%95%BF%E7%99%BD%E5%B1%B1%E4%B8%87%E8%BE%BE%E6%99%BA%E9%80%89%E5%81%87%E6%97%A5%E9%85%92%E5%BA%97",
+          "name": "星程酒店(长白山西景区游客中心店)",
+          "navigationUrl": "https://uri.amap.com/search?keyword=%E6%98%9F%E7%A8%8B%E9%85%92%E5%BA%97%28%E9%95%BF%E7%99%BD%E5%B1%B1%E8%A5%BF%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%BA%97%29",
           "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "",
           "sourceOrder": 2,
@@ -293,43 +292,6 @@
           "time": "",
           "type": "stay",
           "warnings": []
-        },
-        {
-          "date": "2027-01-01",
-          "endTime": "",
-          "id": "ev-ee4040610582a8f97d1e",
-          "name": "午餐·度假小镇",
-          "note": "12:45前吃快些；候选：石锅汤饭·热汤泡饭、参鸡汤、米村拌饭/元奶奶包饭(赶时间快)、云顶美食城(烤冷面/手工拉面约¥52)、小李布车(韩式)、老边饺子馆(东北饺子4.2·暂停营业需电话确认)、甜品满记/茉酸奶/星巴克；满记后也可先买甜品",
-          "sourceEndTime": "",
-          "sourceOrder": 3,
-          "sourceTime": "12:00",
-          "sourceType": "300",
-          "time": "12:00",
-          "type": "food",
-          "warnings": []
-        },
-        {
-          "date": "2027-01-01",
-          "endTime": "",
-          "id": "ev-7fcf7f903f68e5e16cba",
-          "location": {
-            "coordinateType": "GCJ02",
-            "latitude": 42.151166,
-            "longitude": 127.514975,
-            "name": "如家精选酒店(长白山西景区游客集散中心店)"
-          },
-          "name": "如家精选酒店(长白山西景区游客集散中心店)",
-          "navigationUrl": "https://uri.amap.com/search?keyword=%E5%A6%82%E5%AE%B6%E7%B2%BE%E9%80%89%E9%85%92%E5%BA%97%28%E9%95%BF%E7%99%BD%E5%B1%B1%E8%A5%BF%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E9%9B%86%E6%95%A3%E4%B8%AD%E5%BF%83%E5%BA%97%29",
-          "note": "备选",
-          "sourceEndTime": "",
-          "sourceOrder": 4,
-          "sourceTime": "",
-          "sourceType": "102",
-          "time": "",
-          "type": "stay",
-          "warnings": [
-            "来源未排时间的住宿点，仅列参考，不代表已订或需要再住一晚"
-          ]
         },
         {
           "date": "2027-01-01",
@@ -345,11 +307,25 @@
           "navigationUrl": "https://uri.amap.com/search?keyword=%E4%B8%87%E8%BE%BE%E6%BB%91%E9%9B%AA%E5%BA%A6%E5%81%87%E5%8C%BA%E5%BA%A6%E5%81%87%E5%B0%8F%E9%95%87",
           "note": "",
           "sourceEndTime": "",
-          "sourceOrder": 5,
+          "sourceOrder": 3,
           "sourceTime": "",
           "sourceType": "103",
           "time": "",
           "type": "activity",
+          "warnings": []
+        },
+        {
+          "date": "2027-01-01",
+          "endTime": "",
+          "id": "ev-ee4040610582a8f97d1e",
+          "name": "午餐·度假小镇",
+          "note": "12:45前吃快些；候选：石锅汤饭·热汤泡饭、参鸡汤、米村拌饭/元奶奶包饭(赶时间快)、云顶美食城(烤冷面/手工拉面约¥52)、小李布车(韩式)、老边饺子馆(东北饺子4.2·暂停营业需电话确认)、甜品满记/茉酸奶/星巴克；满记后也可先买甜品",
+          "sourceEndTime": "",
+          "sourceOrder": 4,
+          "sourceTime": "12:00",
+          "sourceType": "300",
+          "time": "12:00",
+          "type": "food",
           "warnings": []
         },
         {
@@ -366,7 +342,7 @@
           "navigationUrl": "https://uri.amap.com/search?keyword=%E5%B0%8F%E9%95%87%E6%BB%91%E9%9B%AA%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83",
           "note": "办雪卡·租装备，带 A4 入住凭证，押金 ¥1000-2000",
           "sourceEndTime": "",
-          "sourceOrder": 6,
+          "sourceOrder": 5,
           "sourceTime": "12:45",
           "sourceType": "104",
           "time": "12:45",
@@ -387,9 +363,9 @@
           },
           "name": "万达长白山国际度假区滑雪场",
           "navigationUrl": "https://uri.amap.com/search?keyword=%E4%B8%87%E8%BE%BE%E9%95%BF%E7%99%BD%E5%B1%B1%E5%9B%BD%E9%99%85%E5%BA%A6%E5%81%87%E5%8C%BA%E6%BB%91%E9%9B%AA%E5%9C%BA",
-          "note": "初级道(雪票 1/2)，第一天只求不摔；16:30 收板，早退 30 分钟去错峰泡温泉",
+          "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "16:30",
-          "sourceOrder": 7,
+          "sourceOrder": 6,
           "sourceTime": "13:30",
           "sourceType": "103",
           "time": "13:30",
@@ -402,19 +378,12 @@
           "endDate": "2027-01-01",
           "endTime": "18:15",
           "id": "ev-45a4251ffc2b4b581df7",
-          "location": {
-            "coordinateType": "GCJ02",
-            "latitude": 42.106814,
-            "longitude": 127.514051,
-            "name": "长白山汉拿山温泉"
-          },
-          "name": "长白山汉拿山温泉",
-          "navigationUrl": "https://uri.amap.com/search?keyword=%E9%95%BF%E7%99%BD%E5%B1%B1%E6%B1%89%E6%8B%BF%E5%B1%B1%E6%B8%A9%E6%B3%89",
-          "note": "套餐含；16:45 错峰入场(避开 20:00 后高峰)，先拉伸 15 分钟；自带泳衣，门票可能另收备品费",
+          "name": "逛度假小镇·夜灯雪景",
+          "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "18:15",
-          "sourceOrder": 8,
+          "sourceOrder": 7,
           "sourceTime": "16:45",
-          "sourceType": "103",
+          "sourceType": "300",
           "time": "16:45",
           "type": "activity",
           "warnings": []
@@ -426,7 +395,7 @@
           "name": "晚餐·度假小镇",
           "note": "元旦人多提前到/预订；首选：靠山屯铁锅炖(4.6)、朴小妹人参鸡火锅(4.5)、大泥炉延边烤肉(4.5)；备选满清乌拉火锅、那家锅包肉、老边饺子馆；区外香满屯/延边烧烤可免费接送",
           "sourceEndTime": "",
-          "sourceOrder": 9,
+          "sourceOrder": 8,
           "sourceTime": "18:30",
           "sourceType": "300",
           "time": "18:30",
@@ -447,7 +416,7 @@
           "navigationUrl": "https://uri.amap.com/search?keyword=%E4%B8%87%E8%BE%BE%E6%BB%91%E9%9B%AA%E5%BA%A6%E5%81%87%E5%8C%BA%E5%BA%A6%E5%81%87%E5%B0%8F%E9%95%87",
           "note": "",
           "sourceEndTime": "",
-          "sourceOrder": 10,
+          "sourceOrder": 9,
           "sourceTime": "",
           "sourceType": "103",
           "time": "",
@@ -460,15 +429,15 @@
           "id": "ev-daf2c68a4f51467ba053",
           "location": {
             "coordinateType": "GCJ02",
-            "latitude": 42.094589,
-            "longitude": 127.506053,
-            "name": "长白山万达智选假日酒店"
+            "latitude": 42.1509,
+            "longitude": 127.512651,
+            "name": "星程酒店(长白山西景区游客中心店)"
           },
-          "name": "长白山万达智选假日酒店",
-          "navigationUrl": "https://uri.amap.com/search?keyword=%E9%95%BF%E7%99%BD%E5%B1%B1%E4%B8%87%E8%BE%BE%E6%99%BA%E9%80%89%E5%81%87%E6%97%A5%E9%85%92%E5%BA%97",
-          "note": "三天两晚住滑套餐",
+          "name": "星程酒店(长白山西景区游客中心店)",
+          "navigationUrl": "https://uri.amap.com/search?keyword=%E6%98%9F%E7%A8%8B%E9%85%92%E5%BA%97%28%E9%95%BF%E7%99%BD%E5%B1%B1%E8%A5%BF%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%BA%97%29",
+          "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "",
-          "sourceOrder": 11,
+          "sourceOrder": 10,
           "sourceTime": "",
           "sourceType": "102",
           "time": "",
@@ -488,13 +457,13 @@
           "id": "ev-24b7a96976e2f8839653",
           "location": {
             "coordinateType": "GCJ02",
-            "latitude": 42.094589,
-            "longitude": 127.506053,
-            "name": "长白山万达智选假日酒店"
+            "latitude": 42.1509,
+            "longitude": 127.512651,
+            "name": "星程酒店(长白山西景区游客中心店)"
           },
-          "name": "长白山万达智选假日酒店",
-          "navigationUrl": "https://uri.amap.com/search?keyword=%E9%95%BF%E7%99%BD%E5%B1%B1%E4%B8%87%E8%BE%BE%E6%99%BA%E9%80%89%E5%81%87%E6%97%A5%E9%85%92%E5%BA%97",
-          "note": "三天两晚住滑套餐",
+          "name": "星程酒店(长白山西景区游客中心店)",
+          "navigationUrl": "https://uri.amap.com/search?keyword=%E6%98%9F%E7%A8%8B%E9%85%92%E5%BA%97%28%E9%95%BF%E7%99%BD%E5%B1%B1%E8%A5%BF%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%BA%97%29",
+          "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "",
           "sourceOrder": 0,
           "sourceTime": "",
@@ -507,8 +476,8 @@
           "date": "2027-01-02",
           "endTime": "",
           "id": "ev-9019b1740bda7f10fdfc",
-          "name": "早餐·万达智选",
-          "note": "套餐含，吃足",
+          "name": "早餐·酒店/小镇",
+          "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "",
           "sourceOrder": 1,
           "sourceTime": "07:30",
@@ -1007,7 +976,7 @@
           },
           "name": "K7658 延吉西 → 龙嘉",
           "navigationUrl": "https://uri.amap.com/search?keyword=%E9%BE%99%E5%98%89%E7%AB%99",
-          "note": "2h24m；购票 延吉西→龙嘉 1/3 https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&fs=延吉西&ts=龙嘉&date=2027-01-03；到龙嘉后地下连廊步行10-15分钟到T2",
+          "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "17:17",
           "sourceOrder": 8,
           "sourceTime": "14:53",
@@ -1086,6 +1055,12 @@
       "at": "2026-12-22T16:07:36+08:00",
       "modified": 1,
       "removed": 0
+    },
+    {
+      "added": 0,
+      "at": "2026-12-22T19:50:45+08:00",
+      "modified": 13,
+      "removed": 1
     }
   ],
   "id": "pi-7714306484041949275",
@@ -1115,16 +1090,8 @@
   "name": "雪场日暮 · 长白山",
   "notes": [
     {
-      "text": "1/1 铁路以上传已付款订单为准，圆周旅迹原时刻仍旧；已做局部校正。酒店始终两间，不按两人合住计算。",
-      "title": "先核对订单"
-    },
-    {
-      "text": "开放时间和山路车程待出发前确认；不保证园外一定能拍到日落，不为看日落逾期滞留。",
-      "title": "雪岭与日落"
-    },
-    {
-      "text": "09:40—12:10 是150分钟，不是3小时；本系统保留来源起止并显示提醒，不擅自挤掉返程余量。",
-      "title": "时间冲突"
+      "text": "1/1住宿以最新圆周旅迹星程酒店为准，万达仅为滑雪和小镇活动地点；非住店雪票和接送须单独确认。",
+      "title": "当前住宿与滑雪分开"
     }
   ],
   "orders": [
@@ -1135,7 +1102,6 @@
       "id": "ord-air-out",
       "kind": "flight",
       "name": "ZH9605 去程机票",
-      "note": "已购；没有确认总实付，预算仍为估算",
       "quantity": 2,
       "status": "booked"
     },
@@ -1146,7 +1112,6 @@
       "id": "ord-air-in",
       "kind": "flight",
       "name": "9C6482 回程机票",
-      "note": "已购；截图报价不等于最终实付",
       "quantity": 2,
       "status": "booked"
     },
@@ -1157,7 +1122,6 @@
       "id": "ord-rail-out",
       "kind": "train",
       "name": "T8135 去程车票",
-      "note": "已付款；¥249×2，04车 11D/11F（座位仅私有）",
       "quantity": 2,
       "status": "booked"
     },
@@ -1168,7 +1132,6 @@
       "id": "ord-rail-in",
       "kind": "train",
       "name": "K7658 回程车票",
-      "note": "12/20 已付款；¥107.5×2，08车 06F/05F（座位仅私有）",
       "quantity": 2,
       "status": "booked"
     },
@@ -1179,7 +1142,6 @@
       "id": "ord-stay-she",
       "kind": "hotel",
       "name": "全季酒店（沈阳北站北广场）",
-      "note": "两间单人使用客房；已订，实付未提供",
       "quantity": 2,
       "status": "booked"
     },
@@ -1190,13 +1152,21 @@
       "id": "ord-stay-ynj",
       "kind": "hotel",
       "name": "汉庭酒店（延吉水上市场店）",
-      "note": "两间单人使用客房；已订，实付未提供",
+      "quantity": 2,
+      "status": "booked"
+    },
+    {
+      "amount": null,
+      "amountType": "actual_unknown",
+      "date": "2027-01-01",
+      "id": "ord-stay-xingcheng",
+      "name": "星程酒店（长白山西景区游客中心店）",
       "quantity": 2,
       "status": "booked"
     }
   ],
   "region": "沈阳 · 长白山 · 延吉 · 长春",
-  "revision": "3bc352c54fb10dc79caa7ae7c60a59698d6419bf1f0cb8770fc41cc526c05d50",
+  "revision": "d55330d9a60f552516dd6a591420c5d7e8ea9c4e3d93613843718b3c58bcaee9",
   "route": [
     "深圳",
     "沈阳",
@@ -1207,34 +1177,25 @@
     "深圳"
   ],
   "schemaVersion": 2,
-  "sections": [
-    {
-      "text": "万达拟买2晚住滑套餐，实际只住1晚；是否保留两天雪票和提前离店手续以订单及前台答复为准。",
-      "title": "住宿权益"
-    },
-    {
-      "text": "先确认权益已激活，再办雪卡、试鞋领板。租赁费及押金额度以当雪季现场为准，押金不记入最终消费。",
-      "title": "装备与雪卡"
-    }
-  ],
+  "sections": [],
   "source": {
     "journeyId": "7714306484041949275",
     "kind": "pitravel",
     "label": "圆周旅迹实时数据 + 已确认订单校正",
-    "lastFetched": "2026-12-22T16:07:36+08:00",
+    "lastFetched": "2026-12-22T19:50:45+08:00",
     "shareUrl": "https://www.pitravel.cn/web/journey/detail/7714306484041949275",
-    "sourceRevision": "2de3a7cafb58385de77bc132608ecf3d94feefc16c6a537eab3acaa504ff4688",
-    "updated": 1797751700000
+    "sourceRevision": "8638a074f9aea8511328b04408686d07204cffd8ef2d37304bbf308c8cebd9db",
+    "updated": 1797929731000
   },
   "start": "2026-12-31",
   "status": "planning",
   "sync": {
     "calendar": {
-      "at": "2026-12-22T16:08:11+08:00",
+      "at": "2026-12-22T19:51:22+08:00",
       "status": "success"
     },
     "feishu": {
-      "at": "2026-12-22T16:08:11+08:00",
+      "at": "2026-12-22T19:51:22+08:00",
       "status": "success"
     },
     "github": {
@@ -1242,19 +1203,19 @@
       "status": "published_snapshot"
     },
     "journey": {
-      "at": "2026-12-22T16:07:36+08:00",
+      "at": "2026-12-22T19:50:45+08:00",
       "status": "success"
     }
   },
   "tasks": [
     {
       "category": "住宿",
-      "due": "2026-12-22",
+      "due": "2026-12-29",
       "id": "task-stay-wanda",
-      "name": "确认并预订 1/1 晚滑雪住宿套餐",
-      "note": "由已存在苹果待办读入，完成状态保留",
+      "name": "核对星程酒店 1/1 入住安排",
+      "note": "最新圆周旅迹标为已定：星程酒店（长白山西景区游客中心店），2间；旧万达酒店套餐不再执行。",
       "source": "apple",
-      "status": "todo"
+      "status": "done"
     },
     {
       "category": "体验",
@@ -1267,10 +1228,10 @@
     },
     {
       "category": "交通",
-      "due": "2026-12-22",
+      "due": "2026-12-29",
       "id": "task-car",
-      "name": "预订万达→雪岭→延吉包车",
-      "note": "由已存在苹果待办读入，完成状态保留",
+      "name": "确认星程/万达雪场→雪岭→延吉包车接人和行李交接",
+      "note": "酒店已移至西景区游客中心附近；11:00在哪接人、如何取行李、是否11:30发车，须与司机约定。报价不限等候不等于景区不限时。",
       "source": "apple",
       "status": "todo"
     },
@@ -1296,17 +1257,17 @@
       "category": "保险",
       "due": "2026-12-30",
       "id": "task-insurance",
-      "name": "购买覆盖 1/2—1/3 的滑雪险",
-      "note": "未找到可核验完成记录，不视为已完成",
+      "name": "核对滑雪险覆盖 1/1—1/2 两个滑雪日",
+      "note": "确认保单涵盖滑雪、起讫时刻、意外医疗及免责；尚未见完成记录，不假定已购买。",
       "source": "review",
       "status": "review"
     },
     {
       "category": "装备",
-      "due": "2026-12-24",
+      "due": "2026-12-28",
       "id": "task-gear",
-      "name": "核对雪镜、防水手套、泳衣和保暖装备",
-      "note": "未找到可核验完成记录，不视为已完成",
+      "name": "核对雪镜、防水手套、护具和保暖层",
+      "note": "温泉已从本次行程移除，不再把泳衣列为必须；防晒、保温杯、备用手套及充电宝。",
       "source": "review",
       "status": "review"
     },
@@ -1314,8 +1275,8 @@
       "category": "交通",
       "due": "2026-12-29",
       "id": "task-shuttle",
-      "name": "按 11:21 到站时间确认万达接站班次",
-      "note": "未找到可核验完成记录，不视为已完成",
+      "name": "确认长白山西站→星程与星程↔万达的接送",
+      "note": "1/1 11:21到长白山西站；非万达住店，不默认赠送接驳。另确认1/2早班车和行李放置。",
       "source": "review",
       "status": "todo"
     },
@@ -1336,26 +1297,27 @@
       "note": "未找到可核验完成记录，不视为已完成",
       "source": "review",
       "status": "review"
+    },
+    {
+      "category": "体验",
+      "due": "2026-12-29",
+      "id": "task-nonresident-ski",
+      "name": "确认万达非住店日场雪票、雪具范围与教练集合点",
+      "note": "按1/1下午与1/2上午分别核票；酒店不在度假区，不使用旧住滑套餐权益。只向官方渠道确认当前票规。",
+      "status": "todo"
+    },
+    {
+      "category": "体验",
+      "due": "2026-12-30",
+      "id": "task-market-newsite",
+      "name": "确认水上市场新址入口与写真工作室寄存行李",
+      "note": "2026年7月迁址，不能沿用旧步行时间；用新址定位与工作室地址计算1/3上午路线。",
+      "status": "todo"
     }
   ],
   "timezone": "Asia/Shanghai",
   "travelers": 2,
   "warnings": [
-    {
-      "date": "2027-01-01",
-      "eventId": "ev-a88b8d87e7de213391a9",
-      "message": "上游时刻 09:11 与已购订单 09:27 不同，采用已购订单"
-    },
-    {
-      "date": "2027-01-01",
-      "eventId": "ev-a88b8d87e7de213391a9",
-      "message": "上游时刻 11:05 与已购订单 11:21 不同，采用已购订单"
-    },
-    {
-      "date": "2027-01-01",
-      "eventId": "ev-7fcf7f903f68e5e16cba",
-      "message": "来源未排时间的住宿点，仅列参考，不代表已订或需要再住一晚"
-    },
     {
       "date": "2027-01-03",
       "eventId": "ev-d830b80c658cb3049d32",
