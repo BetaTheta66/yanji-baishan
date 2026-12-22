@@ -339,3 +339,36 @@ section{scroll-margin-top:66px;margin:34px 0}
 @media(max-width:390px){.dz-day-intro{grid-template-columns:1fr}}
 
 .dz-small{font-size:11px;line-height:1.7;color:var(--muted);margin:6px 0 0}
+
+/* --- compact accordion guide cards --- */
+.dz-item>summary{list-style:none;cursor:pointer;display:block}
+.dz-item>summary::-webkit-details-marker{display:none}
+.dz-item>summary h3{display:inline;margin:0}
+.dz-sumtitle{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dz-toggle{font-size:10.5px;font-weight:800;color:#2f6b5a;background:#eef5f2;border-radius:99px;padding:3px 8px;white-space:nowrap;margin-top:4px}
+.dz-tclose{display:none}.dz-item[open] .dz-topen{display:none}.dz-item[open] .dz-tclose{display:inline}
+.dz-peek{display:block;font-size:12px;line-height:1.7;color:var(--muted);margin:5px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dz-item-body{padding-top:14px}
+.dz-item[open]>summary{border-bottom:1px solid var(--line);padding-bottom:11px}
+.dz-item>summary:hover .dz-toggle{background:#2f6b5a;color:#fff}
+
+/* --- three atlas cards + standalone map pages --- */
+.dz-maplink{font-weight:800;color:#2f6b5a;text-decoration:none}
+.dz-atlas{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.dz-atlas-card{display:flex;flex-direction:column;background:var(--card);border-radius:18px;padding:17px 17px 14px;box-shadow:var(--shadow);border-top:4px solid #2f6b5a;min-width:0}
+.dz-atlas-card:nth-child(2){border-top-color:#8a5fa8}.dz-atlas-card:nth-child(3){border-top-color:#c0653f}
+.dz-atlas-card .lbl{font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--muted)}
+.dz-atlas-card h3{font-size:20px;letter-spacing:-.03em;margin:6px 0 4px}
+.dz-atlas-card p{flex:1;font-size:12px;line-height:1.75;color:var(--muted);margin:0 0 12px}
+.dz-atlas-card .go{font-size:11.5px;font-weight:800;color:#2f6b5a}
+.dz-atlas-nav{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 12px}
+.dz-atlas-nav a{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800;color:var(--muted)}
+.dz-atlas-nav a.on{background:#2f6b5a;color:#fff;border-color:#2f6b5a}
+.dz-mapspots{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.dz-mapspot{background:var(--card);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow);border-left:4px solid #c7943a;min-width:0}
+.dz-mapspot.ok{border-left-color:#2f6b5a}.dz-mapspot.opt{border-left-color:#4a7fa5}
+.dz-mapspot h3{font-size:16px;margin:3px 0 5px;line-height:1.45}
+.dz-mapspot p{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 9px}
+.dz-spotlinks{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.dz-spotlinks a{font-size:11px;font-weight:800;color:#24726c}
+@media(max-width:720px){.dz-atlas{grid-template-columns:1fr}.dz-atlas-card{padding:14px 15px}.dz-mapspots{grid-template-columns:1fr}}
