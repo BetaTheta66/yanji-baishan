@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#13242b"><title>长白山西麓地图 · 雪场日暮</title><link rel="stylesheet" href="assets/travel.css"><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#13242b"><title>西麓地图 · 雪场日暮</title><link rel="stylesheet" href="assets/travel.css"><style>
 body{overflow-x:visible}html{overflow-x:clip;scroll-padding-top:68px;scroll-behavior:auto}
 .wrap>.dz-nav,.wrap>.dz-atlas-nav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:9px 0;gap:6px;background:var(--paper);box-shadow:0 5px 10px #13242b0a;border-bottom:1px solid var(--line)}
 .dz-nav::-webkit-scrollbar,.dz-atlas-nav::-webkit-scrollbar{display:none}
@@ -7,33 +7,84 @@ body{overflow-x:visible}html{overflow-x:clip;scroll-padding-top:68px;scroll-beha
 .dz-section,.dz-item{scroll-margin-top:0}.dz-item summary{cursor:pointer}
 .dz-item .dz-why a{color:#2f6b5a;text-underline-offset:3px}
 @media(max-width:600px){.wrap>.dz-nav,.wrap>.dz-atlas-nav{margin-inline:-16px;padding-inline:12px}.dz-nav a,.dz-atlas-nav a{font-size:13px;padding:6px 11px}}
+
+#overview .card .dz-route{gap:7px 5px}
+#overview .card .dz-route span{color:#163e37;background:#e5f0e9;border-color:#bed6ca;font-size:13px;white-space:nowrap;padding:4px 9px}
+#overview .card .dz-route b{color:#366153;font-size:14px;font-weight:700}
+#overview .card .dz-route .leg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.wrap>.dz-hero{padding:25px 28px;position:relative;isolation:isolate;overflow:hidden;border-radius:23px}
+.dz-hero .hero{margin:12px 0;position:relative;z-index:1}
+.dz-hero .hero-sub{letter-spacing:.05em;margin:0;position:relative;z-index:1}
+.ridge{position:absolute;right:0;bottom:0;width:50%;height:100%;z-index:-1}
+.wrap .sh{margin:18px 0 14px;align-items:center;display:flex;flex-wrap:wrap}
+.sh h2{font-size:25px;line-height:1.35}
+.wrap .sh p{text-align:left;font-size:13px}
+.wrap button{font:inherit;cursor:pointer;color:inherit}
+.wrap .link,.wrap .link:visited{color:#216657;font-size:13px;font-weight:700;display:inline-block;padding:6px 0;line-height:1.5;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#abc5bc}
+.wrap .link:hover{color:#983d24}
+.wrap .panel{background:var(--card);border:1px solid #dfd8cb;border-radius:18px;overflow:hidden;min-width:0;box-shadow:0 5px 15px #14252a06}
+.tripline,.toolsbar,.lineup{display:flex;flex-wrap:wrap;align-items:center;gap:7px 15px;justify-content:space-between}
+.tripline{margin-bottom:14px}
+.tripline strong{font-size:14px}.tripline i{font-style:normal;color:#708b82;padding:0 5px}
+.toolsbar{margin:8px 0 14px}.toolsbar button,.tags a,.switch button{border-radius:20px;padding:6px 13px;border:1px solid #dcd6c9;background:var(--card);font-size:13px;font-weight:700}
+.toolsbar button[aria-pressed=true],.switch button[aria-pressed=true],.tags a:hover{background:#194c45;color:white;border-color:#194c45}
+.tags,.switch{display:flex;gap:5px;flex-wrap:wrap}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:10px}
+.day{scroll-margin-top:4px;padding:15px}
+.day h3,.journal h3,.mapbox h3,.meal h3{font-size:17px;line-height:1.45;margin:4px 0 12px;color:#123b37}
+.day .fielddate,.fielddate{color:#93502f;font:700 12px/1.6 ui-monospace,monospace;letter-spacing:.06em}
+.entry{margin-left:5px;position:relative;border-left:1px solid #b5cdc6;padding:0 0 14px 13px;line-height:1.45}
+.entry:last-child{border-color:transparent;padding-bottom:0}
+.entry:before{content:"";position:absolute;top:5px;left:-5px;width:7px;height:7px;border-radius:9px;background:#327567;border:1px solid #fff}
+.entry time{font:700 13px/1.45 ui-monospace,monospace;color:#236257}
+.entry b{display:block;font-size:14px;margin:2px 0}.entry small{display:block;font-size:12.5px;color:#526264}
+.entry .todo{padding:7px 9px;font-size:12px;line-height:1.6;color:#743c1c;background:#fff0d9;border-radius:8px;margin:6px 0 0}
+.todo em{font-weight:800;font-style:normal;margin-right:6px}
+.only .entry:not(:has(.todo)),.only .entry small{display:none}
+.entry a{text-decoration:underline;text-decoration-color:#acc4bc;text-underline-offset:3px}
+.mapbox{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px;padding:16px;margin-top:12px}
+.mapbox[hidden]{display:none}.mapbox figure{margin:0;min-width:0}
+.mapbox svg{display:block;width:100%;border-radius:14px;height:auto}
+.mapbox figcaption,.caption{font-size:12px;color:#566969;line-height:1.6;margin:8px 0 0}
+.mapbox .legend{padding:0 12px 0 0;min-width:0}
+.stop{display:flex;gap:12px;align-items:flex-start;border-top:1px solid #e6e2d9;padding:11px 0;line-height:1.5;font-size:14px}
+.stop b{color:white;background:#22675e;border-radius:50%;min-width:24px;height:24px;font-size:12px;text-align:center;line-height:24px}
+.stop small{display:block;color:#546563;font-size:13px}
+.stop .link{padding:0;font-size:14px}
+.mapbox h3{font-size:21px}.legend .lineup{margin-top:9px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.journal,.meal{padding:19px 21px}
+.journal p,.meal p,.journal li{margin:6px 0;font-size:14.5px;line-height:1.75}
+.journal h3,.meal h3{margin:5px 0 9px;font-size:18px}
+.read{margin-top:14px;padding-top:9px;border-top:1px dashed #d5d6ca;display:flex;flex-wrap:wrap;gap:0 15px}
+.read a.link{font-size:12px;color:#496760}
+.tape{margin:12px 0 0;background:#e2ece4;padding:13px 17px;border-radius:13px;font-size:14px;color:#1c4a40}
+.snowpic img{width:100%;height:auto;display:block;border-radius:12px}.snowpic{display:block;margin-top:12px}
+.pair .panel:target,.day:target{outline:2px solid #478679;outline-offset:-2px}
+.journal strong,.meal strong{color:#235c52}
+.mapview .mapbox{grid-template-columns:1.4fr 1fr}
+.wrap .dz-atlas-nav{margin-top:12px}
+.numcalc{border-top:1px solid #dfd8cb;margin-top:13px;padding-top:12px;font-size:14px}.numcalc input{width:100%;accent-color:#215e55;display:block;margin:12px 0}
+.numcalc output{color:#88411c;font-weight:700}
+@media(max-width:930px){.days{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.pair,.mapbox,.mapview .mapbox{grid-template-columns:1fr}.mapbox{padding:10px;gap:14px}.mapbox .legend{padding:0 6px 5px}.wrap>.dz-hero{padding:22px 18px}.ridge{width:55%;opacity:.58}.dz-hero .hero-sub{font-size:12px}.wrap .sh{gap:5px;margin-top:14px}.sh h2{font-size:22px}.journal,.meal{padding:16px}.tags a,.switch button,.toolsbar button{font-size:12px;padding:7px 10px}}
+@media(max-width:570px){.days{grid-template-columns:1fr}.entry{display:grid;grid-template-columns:53px 1fr;gap:3px;padding-bottom:15px}.entry b{margin:0}.entry small,.entry .todo{grid-column:2}.entry .todo{margin:2px 0 0}.day{padding:15px 17px}.day h3{margin-bottom:15px}.entry time{padding-top:1px}.tripline strong{font-size:13px}.tripline i{padding:0 3px}.tripline{gap:0;line-height:1.9}.toolsbar{gap:10px}.wrap .mapbox .legend h3{font-size:18px}}
+.wrap .dz-section .sh{margin-top:5px}
+.tripline strong span{display:inline-block}
+@media(max-width:600px){.wrap .dz-hero .eyebrow{font-size:10px;letter-spacing:.08em}.tripline strong{font-size:12px}.tripline i{padding:0 2px}.wrap .dz-hero .hero-sub{font-size:11px}}
+.wrap .mapbox svg{min-width:0;max-width:100%}
+.tripline strong{display:flex;align-items:center;flex-wrap:wrap}
+.tripline strong span{white-space:nowrap}
+@media(max-width:600px){.tripline strong{column-gap:1px}.tripline strong .routeLabel{width:100%;font-size:11px;color:#69746e;margin-bottom:3px}.tripline strong span{font-size:12.5px}.tripline strong i{padding:0 2px}}
+@media(max-width:370px){.tripline strong span{font-size:11px}.tripline strong i{padding:0}}
 </style></head><body><div class="wrap">
-<a class="dz-back" href="changbaishan.html#west">← 回到「长白山西麓」章节</a>
-<header class="gz-hero dz-hero"><div class="eyebrow">ATLAS · 02 · WEST FOOT</div><h1 class="hero">长白山西麓</h1><p class="hero-sub">雪场日暮 · 目的地地图</p><p class="hero-copy">西站到站后，先在星程放行李再去万达。第二天反过来，从雪场坐包车回星程，取行李后直接出发去雪岭。</p></header>
-<nav class="dz-atlas-nav" aria-label="地图切换"><a href="map-west.html" class="on">长白山西麓</a><a href="map-xueling.html" class="">雪岭</a><a href="map-yanji.html" class="">延吉</a><a href="changbaishan.html#atlas">全部攻略</a></nav>
-<figure class="dz-mapbox dz-figure">
-<svg viewBox="0 0 920 405" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="长白山西麓位置示意">
-<defs><linearGradient id="wbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef5f1"/><stop offset="1" stop-color="#f9f5ed"/></linearGradient></defs>
-<rect width="920" height="405" rx="18" fill="url(#wbg)"/>
-<path d="M0 158 Q160 84 280 130 T580 125 T920 92 L920 405 L0 405Z" fill="#e3ede7"/>
-<path d="M0 205 Q190 142 370 178 T700 150 T920 164 L920 405 L0 405Z" fill="#edf3ed"/>
-<text x="30" y="38" font-size="19" font-weight="800" fill="#13242b">长白山西麓 · 把落脚点放回地图上</text>
-<text x="892" y="38" text-anchor="end" font-size="11" fill="#6a777a">位置示意 · 不按比例</text>
-<!-- rough terrain mountains -->
-<path d="M600 185 l52 -48 43 40 35 -29 44 41" fill="none" stroke="#b7cec3" stroke-width="2" stroke-linejoin="round"/>
-<path d="M650 185 l32 -28 26 24" fill="none" stroke="#fffdf9" stroke-width="3" opacity=".75"/>
-<text x="40" y="96" fill="#2f6b5a" font-size="17" font-weight="700">01.01　11:21 到站　→　星程放行李　→　万达午餐、日滑及晚饭　→　回星程</text>
-<text x="40" y="140" fill="#8a5fa8" font-size="17" font-weight="700">01.02　07:20 打车去雪场　→　10:50 包车回星程　→　争取 11:45 出发去雪岭</text>
-<path d="M108 292 L286 238" fill="none" stroke="#2f6b5a" stroke-width="2.2" stroke-dasharray="7 6"/>
-<path d="M438 238 L742 238" fill="none" stroke="#2f6b5a" stroke-width="1.8" stroke-dasharray="4 7" opacity=".65"/>
-<text x="187" y="257" text-anchor="middle" font-size="11" fill="#2f6b5a" font-weight="700">接驳待核</text>
-<text x="589" y="226" text-anchor="middle" font-size="11" fill="#2f6b5a" font-weight="700">车程约 20–40 分钟</text>
-<text x="360" y="282" text-anchor="middle" font-size="11" fill="#2f6b5a" font-weight="700">步行约 5 分钟</text>
-<rect x="-2.5" y="293.0" width="165" height="54" rx="13" fill="#fffdf9" stroke="#6a777a" stroke-width="1.8"/><text x="80" y="317" text-anchor="middle" font-size="14" font-weight="800" fill="#13242b">长白山西站</text><text x="80" y="335" text-anchor="middle" font-size="10.5" fill="#6a777a">11:21 抵达</text><rect x="187.0" y="211.0" width="150" height="54" rx="13" fill="#fffdf9" stroke="#c0653f" stroke-width="1.8"/><text x="262" y="235" text-anchor="middle" font-size="14" font-weight="800" fill="#13242b">星程酒店</text><text x="262" y="253" text-anchor="middle" font-size="10.5" fill="#6a777a">1/1 住 · 2 间</text><rect x="325.0" y="211.0" width="160" height="54" rx="13" fill="#fffdf9" stroke="#2f6b5a" stroke-width="1.8"/><text x="405" y="235" text-anchor="middle" font-size="14" font-weight="800" fill="#13242b">西景区游客中心</text><text x="405" y="253" text-anchor="middle" font-size="10.5" fill="#6a777a">行程锚点</text><rect x="680.0" y="211.0" width="160" height="54" rx="13" fill="#fffdf9" stroke="#4a7fa5" stroke-width="1.8"/><text x="760" y="235" text-anchor="middle" font-size="14" font-weight="800" fill="#13242b">万达滑雪 / 小镇</text><text x="760" y="253" text-anchor="middle" font-size="10.5" fill="#6a777a">1/1 日滑 · 1/2 暂定早滑</text>
-<text x="30" y="384" font-size="11" fill="#6a777a">虚线示意接驳方向，车程按行程备注估算。</text>
-</svg><figcaption>游客中心仅用于定位星程酒店。次日上车点在雪场，具体出口待与司机确认。</figcaption></figure>
-<section class="dz-section" id="spots"><div class="sh"><div><div class="label">MAP KEY</div><h2>图上的点</h2></div><p>按行程顺序</p></div><div class="dz-mapspots"><article class="dz-mapspot ok">
-  <div class="dz-ihead"><span class="dz-status ok">已确认行程</span><span class="dz-tag">落脚点</span></div>
-  <h3>星程酒店（长白山西景区游客中心店）</h3><p>回程带好寄存凭证，两间房一起退房。</p>
-  <div class="dz-spotlinks"><a href="changbaishan.html#west-center">读详细攻略 →</a><a target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=%E6%98%9F%E7%A8%8B%E9%85%92%E5%BA%97%20%E9%95%BF%E7%99%BD%E5%B1%B1%E8%A5%BF%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%BA%97">高德导航 ↗</a></div></article></div></section>
-<p class="dz-footnote">外部资料检索并核对：2026-12-22。官方与报道链接保留在各条目下；价格为当时页面或行程资料，实际以现场为准。</p></div></body></html>
+<a class="dz-back" href="changbaishan.html#west">← 返回西麓攻略</a><header class="gz-hero dz-hero"><div class="eyebrow">ATLAS　/　01</div><h1 class="hero">西麓</h1><p class="hero-sub">西站、酒店与万达</p><svg class="ridge" viewBox="0 0 440 180" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="334" cy="62" r="31" fill="#f2bd78"/><path fill="#8ebbb0" d="M0 170 133 53 180 85 211 62 247 79 270 62 398 143 440 129V180H0Z"/><path fill="#e9eee0" d="M70 108 133 53 180 85 211 62 247 79 270 62 315 91 271 78 247 96 221 83 192 112 141 68 143 88 125 78Z"/><path fill="#47857a" d="M0 160Q52 115 119 136T285 114L440 75V180H0Z"/><path fill="#144641" d="M0 180Q126 133 240 147T440 102V180Z"/><path transform="translate(302 120) scale(1)" d="M0 0 -12 23 -6 21 -17 37H17L6 21 12 23Z" fill="#144641"/><path transform="translate(330 109) scale(1.4)" d="M0 0 -12 23 -6 21 -17 37H17L6 21 12 23Z" fill="#144641"/><path transform="translate(356 113) scale(1)" d="M0 0 -12 23 -6 21 -17 37H17L6 21 12 23Z" fill="#144641"/><path transform="translate(400 64) scale(2)" d="M0 0 -12 23 -6 21 -17 37H17L6 21 12 23Z" fill="#144641"/><path transform="translate(435 84) scale(1.5)" d="M0 0 -12 23 -6 21 -17 37H17L6 21 12 23Z" fill="#144641"/></svg></header><nav class="dz-atlas-nav" aria-label="地图切换"><a class="on" href="map-west.html">西麓</a><a class="" href="map-xueling.html">雪岭</a><a class="" href="map-yanji.html">延吉</a><a href="changbaishan.html#atlas">全部攻略</a></nav><div class="mapview"><div class="panel mapbox"><figure><svg viewBox="0 0 380 425" role="img" aria-label="池西　/　西站至万达"><rect width="380" height="425" fill="#f4f4ea"/><path d="M-30 445 Q210 315 300 425 T500 235" fill="none" stroke="#d6e2d5" stroke-width=".85"/><path d="M-20 445 Q216 315 307 425 T500 235" fill="none" stroke="#d6e2d5" stroke-width=".85"/><path d="M-10 445 Q222 315 314 425 T500 235" fill="none" stroke="#d6e2d5" stroke-width=".85"/><path d="M0 445 Q228 315 321 425 T500 235" fill="none" stroke="#d6e2d5" stroke-width=".85"/><path d="M10 445 Q234 315 328 425 T500 235" fill="none" stroke="#d6e2d5" stroke-width=".85"/><path d="M20 445 Q240 315 335 425 T500 235" fill="none" stroke="#d6e2d5" stroke-width=".85"/><path d="M30 445 Q246 315 342 425 T500 235" fill="none" stroke="#d6e2d5" stroke-width=".85"/><path d="M40 445 Q252 315 349 425 T500 235" fill="none" stroke="#d6e2d5" stroke-width=".85"/><path d="M50 445 Q258 315 356 425 T500 235" fill="none" stroke="#d6e2d5" stroke-width=".85"/><path d="M60 445 Q264 315 363 425 T500 235" fill="none" stroke="#d6e2d5" stroke-width=".85"/><path d="M70 445 Q270 315 370 425 T500 235" fill="none" stroke="#d6e2d5" stroke-width=".85"/><text x="18" y="26" font-size="12" fill="#22675e" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">池西　/　西站至万达</text><path d="M354 18l-7 22 7-5 7 5Z" fill="#325952"/><text x="354" y="54" font-size="11" fill="#22675e" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">N</text><path d="M25 397v4h64v-4" stroke="#435b54" fill="none" stroke-width="1.8"/><text x="57.0" y="393" font-size="11" fill="#22675e" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">2 km</text><g transform="translate(27 191) scale(1.1)" fill="#b9d0bc"><path d="M0 0 -6 12 -3 11 -9 21H9L3 11 6 12Z"/><path d="M0 0 -6 12 -3 11 -9 21H0Z" fill="#89b19d"/></g><g transform="translate(46 202) scale(0.8)" fill="#b9d0bc"><path d="M0 0 -6 12 -3 11 -9 21H9L3 11 6 12Z"/><path d="M0 0 -6 12 -3 11 -9 21H0Z" fill="#89b19d"/></g><g transform="translate(67 181) scale(1.2)" fill="#b9d0bc"><path d="M0 0 -6 12 -3 11 -9 21H9L3 11 6 12Z"/><path d="M0 0 -6 12 -3 11 -9 21H0Z" fill="#89b19d"/></g><g transform="translate(52 164) scale(0.9)" fill="#b9d0bc"><path d="M0 0 -6 12 -3 11 -9 21H9L3 11 6 12Z"/><path d="M0 0 -6 12 -3 11 -9 21H0Z" fill="#89b19d"/></g><g transform="translate(282 256) scale(1.2)" fill="#b9d0bc"><path d="M0 0 -6 12 -3 11 -9 21H9L3 11 6 12Z"/><path d="M0 0 -6 12 -3 11 -9 21H0Z" fill="#89b19d"/></g><g transform="translate(303 278) scale(0.8)" fill="#b9d0bc"><path d="M0 0 -6 12 -3 11 -9 21H9L3 11 6 12Z"/><path d="M0 0 -6 12 -3 11 -9 21H0Z" fill="#89b19d"/></g><g transform="translate(324 257) scale(1.4)" fill="#b9d0bc"><path d="M0 0 -6 12 -3 11 -9 21H9L3 11 6 12Z"/><path d="M0 0 -6 12 -3 11 -9 21H0Z" fill="#89b19d"/></g><g transform="translate(348 288) scale(0.8)" fill="#b9d0bc"><path d="M0 0 -6 12 -3 11 -9 21H9L3 11 6 12Z"/><path d="M0 0 -6 12 -3 11 -9 21H0Z" fill="#89b19d"/></g><g transform="translate(241 75) scale(0.8)" fill="#b9d0bc"><path d="M0 0 -6 12 -3 11 -9 21H9L3 11 6 12Z"/><path d="M0 0 -6 12 -3 11 -9 21H0Z" fill="#89b19d"/></g><g transform="translate(258 89) scale(1.2)" fill="#b9d0bc"><path d="M0 0 -6 12 -3 11 -9 21H9L3 11 6 12Z"/><path d="M0 0 -6 12 -3 11 -9 21H0Z" fill="#89b19d"/></g><path d="M90 63L172 200L169 368L151 360" stroke="#fffdf9" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M90 63L172 200L169 368L151 360" stroke="#22675e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" fill="none"/><path d="M180 357L183 211" stroke="#fffdf9" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M180 357L183 211" stroke="#ad512d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6" fill="none"/><circle cx="90" cy="63" r="12" fill="#22675e" stroke="white" stroke-width="2.5"/><text x="90" y="67" fill="white" font-size="12" font-weight="800" text-anchor="middle">1</text><circle cx="173" cy="200" r="12" fill="#22675e" stroke="white" stroke-width="2.5"/><text x="173" y="204" fill="white" font-size="12" font-weight="800" text-anchor="middle">2</text><circle cx="169" cy="375" r="12" fill="#22675e" stroke="white" stroke-width="2.5"/><text x="169" y="379" fill="white" font-size="12" font-weight="800" text-anchor="middle">3</text><circle cx="144" cy="357" r="12" fill="#22675e" stroke="white" stroke-width="2.5"/><text x="144" y="361" fill="white" font-size="12" font-weight="800" text-anchor="middle">4</text><text x="109" y="61" font-size="16" fill="#162f35" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">长白山西站</text><text x="109" y="80" font-size="12" fill="#22675e" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">01.01　11:21 到站</text><text x="193" y="198" font-size="16" fill="#162f35" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">星程酒店</text><text x="193" y="217" font-size="12" fill="#22675e" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">西景区游客中心店</text><text x="193" y="239" font-size="12" fill="#ad512d" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">11:45 去雪岭 ↗</text><text x="153" y="284" font-size="12" fill="#22675e" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">去程 ↓</text><text x="153" y="301" font-size="12" fill="#22675e" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">07:20 打车</text><text x="194" y="284" font-size="12" fill="#ad512d" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">↑ 回程</text><text x="194" y="301" font-size="12" fill="#ad512d" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">10:50 包车</text><text x="124" y="355" font-size="15" fill="#163e37" font-weight="700" text-anchor="end" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">万达雪场</text><text x="189" y="374" font-size="14" fill="#162f35" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">小镇滑雪服务中心</text><text x="189" y="393" font-size="12" fill="#22675e" font-weight="700" text-anchor="start" style="paint-order:stroke;stroke:#f4f4ea;stroke-width:4px;stroke-linejoin:round">办卡 · 租具 · 归还</text></svg><figcaption>按行程坐标绘制，折线表示接驳顺序。雪场与服务中心的标记略错开。</figcaption></figure><div class="legend"><h3>西站、酒店与万达</h3><div class="stop"><b style="background:#22675e">1</b><div><strong><a class="link" href="https://uri.amap.com/marker?position=127.481331,42.189374&name=%E9%95%BF%E7%99%BD%E5%B1%B1%E8%A5%BF%E7%AB%99&coordinate=gaode" target="_blank" rel="noopener">长白山西站 ↗</a></strong><small>到站后先寄存行李，再去度假小镇。</small></div></div><div class="stop"><b style="background:#22675e">2</b><div><strong><a class="link" href="https://uri.amap.com/marker?position=127.512651,42.1509&name=%E6%98%9F%E7%A8%8B%E9%85%92%E5%BA%97&coordinate=gaode" target="_blank" rel="noopener">星程酒店 ↗</a></strong><small>从酒店到服务中心直线约 5.3 公里，行程预留 20–40 分钟车程。</small></div></div><div class="stop"><b style="background:#22675e">3</b><div><strong><a class="link" href="https://uri.amap.com/marker?position=127.511479,42.103707&name=%E5%B0%8F%E9%95%87%E6%BB%91%E9%9B%AA%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&coordinate=gaode" target="_blank" rel="noopener">小镇滑雪服务中心 ↗</a></strong><small>办卡定位这里。第二天要重新领板。</small></div></div><div class="stop"><b style="background:#22675e">4</b><div><strong><a class="link" href="https://uri.amap.com/marker?position=127.504762,42.105935&name=%E4%B8%87%E8%BE%BE%E6%BB%91%E9%9B%AA%E5%9C%BA&coordinate=gaode" target="_blank" rel="noopener">万达滑雪场 ↗</a></strong><small>接车出口待定。回星程取箱后直接去雪岭。</small></div></div><div class="lineup"><a class="link" href="changbaishan.html#west">西麓接驳 ↗</a><a class="link" href="changbaishan.html#day2">看当天行程 ↗</a></div></div></div></div></div><script>
+document.querySelectorAll('.numcalc input').forEach(el=>el.oninput=()=>{
+const box=el.closest('.numcalc'),m=950-Number(el.value);
+box.querySelector('b').textContent=el.value;box.querySelector('output').textContent=Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' 往回走'});
+const todo=document.querySelector('#todos');
+if(todo){const label=todo.textContent;todo.onclick=()=>{const only=document.querySelector('.days').classList.toggle('only');todo.setAttribute('aria-pressed',only);todo.textContent=only?'显示完整行程':label}}
+const tabs=[...document.querySelectorAll('.switch button')];
+function choose(key){tabs.forEach(b=>{const sel=b.dataset.key===key;b.setAttribute('aria-pressed',sel);document.getElementById('view-'+b.dataset.key).hidden=!sel})}
+tabs.forEach(b=>b.onclick=()=>choose(b.dataset.key));
+</script></body></html>
