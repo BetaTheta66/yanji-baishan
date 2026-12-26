@@ -425,3 +425,34 @@ body{
   .cl-layout{grid-template-columns:1fr}
   .cl-box{padding:13px 12px}
 }
+
+/* 行前清单 · VT / BT 小列 + 共用 1 份 */
+.gear-box .cl-head{margin-bottom:8px}
+.gear-box .cl-head h3 small{white-space:normal}
+.gear-dual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
+.mini-kit{min-width:0;padding:8px;border:1px solid #ecd4e3;border-radius:12px;background:#fff7fb}
+.mini-kit.mini-bt{border-color:#d1e1f2;background:#f6faff}
+.mini-head{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:5px}
+.mini-badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;border-radius:999px;padding:3px 7px;font:800 10px/1.2 ui-monospace,monospace;color:#fff}
+.mini-badge.vt{background:#d9538a}
+.mini-badge.bt{background:#3d83c2}
+.mini-badge.shared{background:#7a5a9b}
+.mini-label{font-size:10px;color:var(--muted);font-weight:700;margin-right:auto}
+.mini-kit .checklist,.shared-kit .checklist{gap:4px}
+.mini-kit .checklist label,.shared-kit .checklist label{padding:5px 6px;border-radius:8px;border-color:#f0dbe7;gap:5px;background:#fff}
+.mini-kit.mini-bt .checklist label{border-color:#dbe8f5}
+.mini-kit .checklist input,.shared-kit .checklist input{width:14px;height:14px;margin-top:1px}
+.mini-vt .checklist input{accent-color:#d9538a}
+.mini-bt .checklist input{accent-color:#3d83c2}
+.shared-kit .checklist input{accent-color:#7a5a9b}
+.mini-kit .checklist b,.shared-kit .checklist b{font-size:11px;line-height:1.45}
+.mini-kit .checklist small,.shared-kit .checklist small{font-size:9.5px;line-height:1.45}
+.shared-kit{margin-top:9px;padding:9px 8px 7px;border-top:1px solid #e7dbef}
+.mini-copy{padding:4px 8px;font-size:10px}
+@media(max-width:760px){
+  .gear-dual{grid-template-columns:1fr 1fr;gap:6px}
+  .mini-kit{padding:7px 6px}
+  .mini-kit .checklist b,.shared-kit .checklist b{font-size:10px}
+  .mini-kit .checklist small,.shared-kit .checklist small{font-size:9px}
+  .mini-kit .checklist label,.shared-kit .checklist label{padding:4px 5px;gap:4px}
+}
