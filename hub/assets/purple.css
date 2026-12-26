@@ -266,3 +266,26 @@ body{
 .foodhero{background:#f5ecfa!important;border-color:#e4d5ee!important}
 .foodhero h3{font-size:18px}
 @media(max-width:640px){.foodhead{margin-top:16px}.foodhead .where{margin-left:0;width:100%}.foodline b{min-width:4em}}
+
+/* 沿途吃喝 · 固定推荐 / 小型备选 */
+.foodrow{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:12px;align-items:start;margin:0 0 4px}
+.foodrow>.foodhero{margin:0}
+.foodalts{min-width:0;padding:12px 14px;border:1px solid #e6daef;border-radius:15px;background:#fbf7fe}
+.foodalts h3{font-size:14.5px!important;line-height:1.45;margin:0 0 7px!important;color:#4b3264!important}
+.foodalts p{margin:0 0 6px;font-size:12px!important;line-height:1.65!important;color:#756883!important}
+.foodalts .foodlines{gap:4px;margin:0}
+.foodalts .foodline{font-size:11.5px!important;line-height:1.65!important;gap:5px}
+.foodalts .foodline b{min-width:0;font-size:11.5px;color:#4b3264;flex:none;max-width:46%}
+.foodalts .foodline span{font-size:11.5px;color:#665777}
+.foodalts .foodtag{font-size:9px!important;padding:0 5px;background:#ede2f5;color:#744c94;margin-left:3px}
+.foodalts .maplinks{margin-left:2px;gap:3px}
+.foodalts .maplink{font-size:10px!important;line-height:1.35!important;padding:2px 6px!important;border-radius:6px!important}
+.foodrow:has(.foodalts:only-child),.foodrow.foodrow-alt{grid-template-columns:repeat(2,minmax(0,1fr))}
+.foodrow>.foodalts:only-child{grid-column:1/-1}
+.foodlines .foodline .maplinks{margin-left:4px}
+@media(max-width:760px){
+  .foodrow{grid-template-columns:1fr;gap:9px}
+  .foodalts{padding:11px 12px}
+  .foodalts .foodline{display:grid;grid-template-columns:1fr;gap:1px}
+  .foodalts .foodline b{max-width:none}
+}
