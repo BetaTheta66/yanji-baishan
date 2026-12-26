@@ -289,3 +289,33 @@ body{
   .foodalts .foodline{display:grid;grid-template-columns:1fr;gap:1px}
   .foodalts .foodline b{max-width:none}
 }
+
+/* 沿途吃喝 · 主选卡片与备选统一 */
+.foodrow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px;align-items:start;margin:0 0 4px}
+.foodpick,.foodalts{min-width:0;background:#fbf7fe;border:1px solid #e6daef;border-radius:15px}
+.foodpick{padding:12px 14px;border-left:4px solid #8a5fa8}
+.foodpick-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;margin-bottom:5px}
+.foodpick-badge{display:inline-flex;align-items:center;border-radius:999px;background:#6f4a91;color:#fff;font-size:10.5px;font-weight:800;line-height:1.2;padding:4px 8px}
+.foodpick-time{font:700 11px/1.5 ui-monospace,monospace;color:#8a5fa8}
+.foodpick-where{font-size:11px;line-height:1.5;color:var(--muted);margin-left:auto;white-space:nowrap}
+.foodpick h3{font-size:15.5px!important;line-height:1.45;margin:0 0 7px!important;color:#302044!important}
+.foodpick-reason{display:grid;grid-template-columns:38px minmax(0,1fr);gap:5px;font-size:12px;line-height:1.65;color:#4d3e5d;margin:0 0 5px}
+.foodpick-reason b,.foodfacts dt{font-weight:800;color:#8a5fa8}
+.foodfacts{margin:0;display:grid;gap:3px}
+.foodfacts>div{display:grid;grid-template-columns:38px minmax(0,1fr);gap:5px;font-size:12px;line-height:1.6}
+.foodfacts dd{margin:0;color:#4d3e5d}
+.foodpick-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:7px;border-top:1px dashed #e1d2eb}
+.foodpick-foot>span{font-size:11.5px;line-height:1.55;color:#756882}
+.foodpick-foot .maplinks{margin-left:0!important}
+.foodpick .foodpick-lines{margin:7px 0 0;gap:4px}
+.foodpick .foodpick-lines .foodline{font-size:11.5px;line-height:1.6}
+.foodpick .foodpick-lines .foodline b{min-width:0;font-size:11.5px;color:#4b3264}
+.foodpick .foodpick-lines .foodline span{font-size:11.5px;color:#665777}
+.foodpick .foodpick-lines .maplink{font-size:10px!important;line-height:1.35!important;padding:2px 6px!important;border-radius:6px!important}
+.foodalts{padding:12px 14px}
+.foodalts .foodlines{margin:0}
+@media(max-width:760px){
+  .foodrow{grid-template-columns:1fr;gap:9px}
+  .foodpick,.foodalts{padding:11px 12px}
+  .foodpick-where{margin-left:0;width:100%;white-space:normal}
+}
