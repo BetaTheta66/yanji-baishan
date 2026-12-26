@@ -456,3 +456,13 @@ body{
   .mini-kit .checklist small,.shared-kit .checklist small{font-size:9px}
   .mini-kit .checklist label,.shared-kit .checklist label{padding:4px 5px;gap:4px}
 }
+
+/* 复制按钮统一 */
+.cl-copy{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;font-size:10.5px;line-height:1.25;padding:5px 9px}
+.cl-head .cl-copy{min-width:104px}
+.mini-head{gap:4px}
+.mini-head .cl-copy,.shared-kit .cl-copy{min-width:0;font-size:9.5px;padding:4px 7px}
+@media(max-width:760px){
+  .cl-head{flex-wrap:wrap}
+  .cl-head .cl-copy{font-size:10px;min-width:0;padding:4px 8px}
+}
