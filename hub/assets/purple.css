@@ -1,0 +1,161 @@
+/* 行旅手帖 · 紫色主题 */
+:root{
+  --ink:#2a1d3b;
+  --muted:#746983;
+  --paper:#f4eef8;
+  --card:#fffbfe;
+  --line:#dfd3e9;
+  --coral:#9a63b2;
+  --mint:#c5add9;
+  --blue:#8d7ac8;
+  --gold:#e9bd64;
+  --violet:#8a5fa8;
+  --shadow:0 16px 42px #291b3a1f;
+  --soft:#faf6fd;
+  --trip:#8a5fa8;
+}
+html{background:#f4eef8;scroll-padding-top:68px}
+body{
+  background:radial-gradient(circle at 92% -8%,#e7d6f3 0,transparent 34%),linear-gradient(180deg,#f8f3fb 0,#f1eafa 100%)!important;
+  color:var(--ink)!important;
+  accent-color:#6f4a91;
+}
+::selection{background:#d8c0e9;color:#271735}
+.wrap{padding-bottom:88px}
+
+/* 页首 */
+.dz-back{color:#7b6b8b!important}
+.dz-back:hover{color:#4d2e6b!important}
+.gz-hero,.dz-hero{
+  background:linear-gradient(145deg,#21142f 0%,#482b62 52%,#8a5fa8 100%)!important;
+  box-shadow:0 20px 52px #2a173c47!important;
+}
+.gz-hero:after,header:after{border-color:#ffffff24!important;box-shadow:0 0 0 32px #ffffff08!important}
+.dz-hero .eyebrow{color:#d8c7e7!important}
+.dz-hero .hero-sub{color:#edca83!important}
+.dz-hero .hero,.dz-hero .eyebrow,.dz-hero .hero-sub,.dz-hero .dz-route{position:relative;z-index:2}
+.dz-hero .snow-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;border-radius:inherit}
+.dz-hero .snow-toggle{position:absolute;right:18px;top:16px;z-index:4;border:1px solid #ffffff38;border-radius:999px;background:#ffffff14;color:#f8efff;padding:7px 12px;font:700 11px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;cursor:pointer;backdrop-filter:none}
+.dz-hero .snow-toggle[aria-pressed=false]{opacity:.62}
+.ridge{z-index:-1!important}
+.ridge path:nth-of-type(1){fill:#68468a!important}
+.ridge path:nth-of-type(2){fill:#ebdff4!important}
+.ridge path:nth-of-type(3){fill:#4a2c67!important}
+.ridge path:nth-of-type(4){fill:#28153c!important}
+.ridge path:nth-of-type(n+5){fill:#1e102e!important}
+
+/* 顶部导航 */
+.wrap>.dz-nav,.wrap>.dz-atlas-nav{
+  background:#f9f4fc!important;
+  border-bottom:1px solid #e2d5ec!important;
+  box-shadow:0 5px 16px #2e1c3f15!important;
+}
+.dz-nav a,.dz-atlas-nav a{
+  border:1px solid #dfd1e9!important;
+  border-radius:999px!important;
+  background:#fffbfe!important;
+  color:#54366e!important;
+  box-shadow:none!important;
+}
+.dz-nav a[aria-current],.dz-atlas-nav a.on,.folio .dz-atlas-nav .on{
+  background:linear-gradient(135deg,#3b2358,#8459a7)!important;
+  border-color:#593775!important;
+  color:#fffafd!important;
+  box-shadow:0 4px 13px #4c2d6838!important;
+}
+
+/* 卡片与正文 */
+.wrap .panel,.mapbox,.edition,.realmap,.qs-card{
+  background:var(--card)!important;
+  border-color:#e3d7ed!important;
+  box-shadow:0 8px 28px #301f4212!important;
+}
+.day h3,.journal h3,.mapbox h3,.meal h3{color:#2c1c3f!important}
+.labels,.label{color:#9a63b2!important}
+.fielddate{color:#8a5fa8!important}
+.entry{border-left-color:#cbb5dc!important}
+.entry a,.days .entry a{color:#6e478f!important;text-decoration-color:#c6abda!important}
+.wrap .link,.wrap .link:visited,.read a.link{color:#724a93!important;text-decoration-color:#c4aad8!important}
+.wrap .link:hover{color:#9b5db8!important}
+.tripline strong{color:#2d1c41!important}
+.tripline i{color:#8a6ba1!important}
+.tape{
+  background:#eee4f5!important;
+  color:#3b2753!important;
+  border:1px solid #e0d2eb!important;
+}
+.spotlight{
+  background:linear-gradient(135deg,#392154,#7d53a0)!important;
+  box-shadow:0 10px 24px #39215438!important;
+}
+.spotlight span{color:#f1d18c!important}
+.edition small{color:#736681!important}
+.edition .goto{border-top-color:#eadff2!important;color:#704993!important}
+.caption,.mapbox figcaption{color:#766b84!important}
+.toolkit{background:linear-gradient(140deg,#2b1a3e,#5a3979)!important;color:#fffafd!important}
+.toolkit b{color:#f0ca81!important}
+
+/* 按钮、日期条与表格 */
+.tags a,.switch button,.toolsbar button,.modes button{
+  background:#fffbfe!important;
+  border-color:#ddcee8!important;
+  color:#54366e!important;
+}
+.tags a:hover,.toolsbar button[aria-pressed=true],.switch button[aria-pressed=true],.modes button[aria-pressed=true]{
+  background:#5a3879!important;
+  border-color:#5a3879!important;
+  color:#fff!important;
+}
+.bytime div{background:#e9dff2!important;color:#452b5e!important}
+.bytime div:nth-child(even){background:#f3e6d5!important;color:#6a4c2e!important}
+.stop{border-top-color:#e5d9ee!important}
+.stop b{background:#7a4f9d!important;color:#fff!important}
+.stop small,.geocard small{color:#756983!important}
+.geobar,.geoopts{border-color:#e6dbef!important}
+.realmap{color:#332244!important}
+.realmap button,.realmap .go{color:#5e3d7c!important;background:#efe6f6!important}
+.realmap button:hover,.realmap button[aria-pressed=true],.realmap .go{background:#593776!important;color:#fff!important}
+.geoopts button{background:#f7f1fb!important}
+.realmap .geo{background:#e7dded!important}
+.geostatus{color:#5d3a79!important;background:#efe3f7!important}
+.geocard small{color:#756983!important}
+.geobig .realmap{border:0!important}
+
+/* 行程硬时间与决策 */
+.hardstrip>div{background:#fffbfe!important;border-color:#e2d6ec!important;border-left-color:#8a5fa8!important}
+.hardstrip span,.decision .when{color:#8a5fa8!important}
+.hardstrip strong{color:#2b1b3e!important}
+.decision .if{background:#f0e4f6!important;color:#56356f!important}
+.decision .then{color:#493b58!important}
+.decision .then b{color:#653d82!important}
+
+/* 清单、应急、速查卡 */
+.checklist label,.emergency a{background:#fbf7fe!important;border-color:#e3d7ed!important;color:#4a375b!important}
+.checklist input{accent-color:#6f4a91!important}
+.checklist b{color:#2f1e41!important}
+.checklist small,.emergency p{color:#756883!important}
+.emergency a b{color:#51366b!important}
+.emergency a span{color:#7d569d!important}
+.qs-fab{background:linear-gradient(135deg,#392154,#7d53a0)!important;box-shadow:0 10px 28px #35204966!important}
+.qs-head{background:linear-gradient(135deg,#271737,#4d2f6b)!important}
+.qs-tabs{background:#e9dff1!important;border-bottom-color:#d9cbe5!important}
+.qs-tabs button{background:#fffbfe!important;border-color:#decee8!important;color:#5b3b70!important}
+.qs-tabs button.on{background:#5a3879!important;border-color:#5a3879!important;color:#fff!important}
+.qs-lines li{border-bottom-color:#e4d8ee!important}
+.qs-lines time{color:#8a5fa8!important}
+.qs-lines b{color:#2f1e42!important}
+.qs-lines small{color:#786b85!important}
+.qs-note{background:#efe3f6!important;border-left-color:#9a5fb6!important;color:#50336a!important}
+.qs-note b{color:#6d3f8a!important}
+.qs-addrs a,.qs-addrs button{background:#fffbfe!important;border-color:#dfd0e9!important;color:#5e3c7b!important}
+.qs-addrs>span{color:#8a5fa8!important}
+
+/* 杂项 */
+.todo em{background:#f0e2f7!important;color:#6e428b!important}
+.todo{border-color:#e4d4ed!important}
+.eyebrow{color:#d1b7e2}
+.landscape-note,.jumpdeck a{color:#6d478e!important}
+
+@media(max-width:600px){
+  .dz-hero .snow-toggle{right:14px;top:14px;padding:6px 10px;font-size:10px}
+}
