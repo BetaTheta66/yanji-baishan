@@ -211,21 +211,16 @@
     setInterval(loadWeather, 900000);
   }
 
-  // ---------- 装备清单：一键复制 ----------
-  const kitCopy = document.getElementById('copyKit');
-  if (kitCopy) {
-    const buildKitText = () => {
-      const readCol = sel => [...document.querySelectorAll(sel + ' .checklist label')].map(label => {
-        const box = label.querySelector('input');
-        const title = label.querySelector('b');
-        const note = label.querySelector('small');
-        return (box && box.checked ? '☑ ' : '☐ ') + (title ? title.textContent.trim() : '') +
-          (note ? ' — ' + note.textContent.trim() : '');
-      }).join('\n');
-      return '行旅手帖 · 长白山装备清单\n\nVT · 粉色\n' + readCol('.kit-col.col-vt') +
-        '\n\nBT · 蓝色\n' + readCol('.kit-col.col-bt') +
-        '\n\n注：两列都有 = 两人各带；只在一列 = 该人带一份。';
-    };
+  // ---------- 装备清单：按列复制 ----------
+  const kitCopies = [...document.querySelectorAll('.kit-copy')];
+  if (kitCopies.length) {
+    const readKitCol = col => [...col.querySelectorAll('.checklist label')].map(label => {
+      const box = label.querySelector('input');
+      const title = label.querySelector('b');
+      const note = label.querySelector('small');
+      return (box && box.checked ? '☑ ' : '☐ ') + (title ? title.textContent.trim() : '') +
+        (note ? ' — ' + note.textContent.trim() : '');
+    }).join('\n');
     async function copyKitText(text) {
       try { await navigator.clipboard.writeText(text); return true; }
       catch (e) {
@@ -237,11 +232,19 @@
         } catch (e2) { return false; }
       }
     }
-    kitCopy.addEventListener('click', async () => {
-      const ok = await copyKitText(buildKitText());
-      const old = kitCopy.textContent;
-      kitCopy.textContent = ok ? '已复制，可粘贴到备忘录' : '复制失败，请长按选择';
-      setTimeout(() => { kitCopy.textContent = old; }, 1600);
+    kitCopies.forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const col = btn.closest('.kit-col');
+        if (!col) return;
+        const who = btn.dataset.who || '个人';
+        const text = '行旅手帖 · ' + who + ' 装备清单\n\n' + readKitCol(col) +
+          '\n\n（同项两列都有 = 两人各带；只在一列 = 该人带一份）';
+        const ok = await copyKitText(text);
+        const old = btn.textContent;
+        btn.textContent = ok ? '已复制' : '复制失败';
+        btn.classList.toggle('done', ok);
+        setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1500);
+      });
     });
   }
 
