@@ -215,10 +215,10 @@
   const listCopies = [...document.querySelectorAll('.cl-copy')];
   if (listCopies.length) {
     const readList = box => [...box.querySelectorAll('.checklist label')].map(label => {
-      const boxEl = label.querySelector('input');
+      const input = label.querySelector('input');
       const title = label.querySelector('b');
       const note = label.querySelector('small');
-      return (boxEl && boxEl.checked ? '☑ ' : '☐ ') + (title ? title.textContent.trim() : '') +
+      return (input && input.checked ? '☑ ' : '☐ ') + (title ? title.textContent.trim() : '') +
         (note ? ' — ' + note.textContent.trim() : '');
     }).join('\n');
     async function copyListText(text) {
@@ -232,16 +232,21 @@
         } catch (e2) { return false; }
       }
     }
+    const meta = {
+      todo: ['行前待办', '（两人共享，任意一人勾选即可）'],
+      vt: ['VT 装备', '（VT 个人携带）'],
+      bt: ['BT 装备', '（BT 个人携带）'],
+      shared: ['共用装备', '（一人带一份即可）']
+    };
     listCopies.forEach(btn => {
       btn.addEventListener('click', async () => {
-        const box = btn.closest('.cl-box');
-        if (!box) return;
-        const kind = btn.dataset.copyList === 'todo' ? '行前待办' : '装备清单';
-        const hint = btn.dataset.copyList === 'todo' ? '（两人共享，任意一人勾选即可）' : '（×2 = 两人各带；1 份 = 一人带即可）';
-        const text = '行旅手帖 · ' + kind + '\n' + hint + '\n\n' + readList(box);
+        const type = btn.dataset.copyList;
+        const box = type === 'todo' ? btn.closest('.cl-box') : btn.closest('.mini-kit, .shared-kit');
+        if (!box || !meta[type]) return;
+        const text = '行旅手帖 · ' + meta[type][0] + '\n' + meta[type][1] + '\n\n' + readList(box);
         const ok = await copyListText(text);
         const old = btn.textContent;
-        btn.textContent = ok ? '已复制' : '复制失败';
+        btn.textContent = ok ? '已复制' : '失败';
         btn.classList.toggle('done', ok);
         setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1500);
       });
