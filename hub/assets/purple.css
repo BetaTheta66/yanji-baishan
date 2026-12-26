@@ -357,3 +357,43 @@ body{
   .home-trip-stats span{font-size:9.5px}
   .home-links{grid-template-columns:1fr}
 }
+
+/* 装备清单 · VT 粉色 / BT 蓝色双列 */
+.kit-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 10px}
+.kit-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:11.5px;color:var(--muted)}
+.kit-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:4px}
+.kit-dot.vt{background:#d9538a}
+.kit-dot.bt{background:#3d83c2}
+.kit-legend-note{margin-left:5px;color:#7b6d87}
+#copyKit{border:0;border-radius:999px;background:linear-gradient(135deg,#4a2c66,#8a5fa8);color:#fff;padding:9px 14px;font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 5px 14px #4e2e6a30}
+#copyKit:active{transform:scale(.98)}
+.kit-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:12px;align-items:start}
+.kit-box{padding:14px}
+.kit-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.kit-col{min-width:0;border:1px solid #edc6d9;border-radius:15px;background:#fff7fb;padding:11px 10px}
+.kit-col.col-bt{border-color:#c7daef;background:#f5f9fd}
+.kit-colhead{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.kit-badge{display:inline-flex;align-items:center;border-radius:999px;background:#d9538a;color:#fff;padding:4px 9px;font:800 11px/1.2 ui-monospace,monospace}
+.col-bt .kit-badge{background:#3d83c2}
+.kit-sub{font-size:11.5px;font-weight:700;color:#9d3c6c}
+.col-bt .kit-sub{color:#316998}
+.kit-col .checklist{display:grid;gap:5px}
+.kit-col .checklist label{padding:6px 7px;border-radius:9px;background:#fff;border-color:#efd4e2;gap:6px}
+.kit-col.col-bt .checklist label{border-color:#d5e4f4}
+.kit-col .checklist input{width:15px;height:15px;margin-top:1px;accent-color:#d9538a}
+.col-bt .checklist input{accent-color:#3d83c2}
+.kit-col .checklist b{font-size:11.5px;line-height:1.45;color:#4b2c42}
+.col-bt .checklist b{color:#263f5a}
+.kit-col .checklist small{font-size:10px;line-height:1.5;color:#7e6d7b}
+.col-bt .checklist small{color:#6e7f90}
+.kit-note{margin:9px 0 0!important;font-size:11px!important;line-height:1.65!important;color:var(--muted)!important}
+@media(max-width:760px){
+  .kit-layout{grid-template-columns:1fr}
+  .kit-cols{grid-template-columns:1fr 1fr;gap:7px}
+  .kit-col{padding:9px 7px}
+  .kit-box{padding:10px}
+  .kit-col .checklist b{font-size:10.5px}
+  .kit-col .checklist small{font-size:9.5px}
+  .kit-col .checklist label{padding:5px 5px;gap:4px}
+  #copyKit{padding:8px 12px}
+}
