@@ -211,17 +211,17 @@
     setInterval(loadWeather, 900000);
   }
 
-  // ---------- 装备清单：按列复制 ----------
-  const kitCopies = [...document.querySelectorAll('.kit-copy')];
-  if (kitCopies.length) {
-    const readKitCol = col => [...col.querySelectorAll('.checklist label')].map(label => {
-      const box = label.querySelector('input');
+  // ---------- 行前清单：按组复制 ----------
+  const listCopies = [...document.querySelectorAll('.cl-copy')];
+  if (listCopies.length) {
+    const readList = box => [...box.querySelectorAll('.checklist label')].map(label => {
+      const boxEl = label.querySelector('input');
       const title = label.querySelector('b');
       const note = label.querySelector('small');
-      return (box && box.checked ? '☑ ' : '☐ ') + (title ? title.textContent.trim() : '') +
+      return (boxEl && boxEl.checked ? '☑ ' : '☐ ') + (title ? title.textContent.trim() : '') +
         (note ? ' — ' + note.textContent.trim() : '');
     }).join('\n');
-    async function copyKitText(text) {
+    async function copyListText(text) {
       try { await navigator.clipboard.writeText(text); return true; }
       catch (e) {
         try {
@@ -232,14 +232,14 @@
         } catch (e2) { return false; }
       }
     }
-    kitCopies.forEach(btn => {
+    listCopies.forEach(btn => {
       btn.addEventListener('click', async () => {
-        const col = btn.closest('.kit-col');
-        if (!col) return;
-        const who = btn.dataset.who || '个人';
-        const text = '行旅手帖 · ' + who + ' 装备清单\n\n' + readKitCol(col) +
-          '\n\n（同项两列都有 = 两人各带；只在一列 = 该人带一份）';
-        const ok = await copyKitText(text);
+        const box = btn.closest('.cl-box');
+        if (!box) return;
+        const kind = btn.dataset.copyList === 'todo' ? '行前待办' : '装备清单';
+        const hint = btn.dataset.copyList === 'todo' ? '（两人共享，任意一人勾选即可）' : '（×2 = 两人各带；1 份 = 一人带即可）';
+        const text = '行旅手帖 · ' + kind + '\n' + hint + '\n\n' + readList(box);
+        const ok = await copyListText(text);
         const old = btn.textContent;
         btn.textContent = ok ? '已复制' : '复制失败';
         btn.classList.toggle('done', ok);
