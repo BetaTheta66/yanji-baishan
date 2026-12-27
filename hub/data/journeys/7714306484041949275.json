@@ -355,9 +355,9 @@
         },
         {
           "date": "2027-01-01",
-          "durationMinutes": 30,
+          "durationMinutes": 20,
           "endDate": "2027-01-01",
-          "endTime": "14:50",
+          "endTime": "14:40",
           "id": "ev-3d19d2b4385701f99e4e",
           "location": {
             "coordinateType": "GCJ02",
@@ -368,7 +368,7 @@
           "name": "河边儿Cafe",
           "navigationUrl": "https://uri.amap.com/search?keyword=%E6%B2%B3%E8%BE%B9%E5%84%BFCafe",
           "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
-          "sourceEndTime": "14:50",
+          "sourceEndTime": "14:40",
           "sourceOrder": 6,
           "sourceTime": "14:20",
           "sourceType": "101",
@@ -378,7 +378,30 @@
         },
         {
           "date": "2027-01-01",
-          "durationMinutes": 20,
+          "durationMinutes": 25,
+          "endDate": "2027-01-01",
+          "endTime": "15:05",
+          "id": "ev-2f31126e37eb098254f1",
+          "location": {
+            "coordinateType": "GCJ02",
+            "latitude": 42.419812,
+            "longitude": 128.114122,
+            "name": "中华秋沙鸭公园"
+          },
+          "name": "中华秋沙鸭公园",
+          "navigationUrl": "https://uri.amap.com/search?keyword=%E4%B8%AD%E5%8D%8E%E7%A7%8B%E6%B2%99%E9%B8%AD%E5%85%AC%E5%9B%AD",
+          "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
+          "sourceEndTime": "15:05",
+          "sourceOrder": 7,
+          "sourceTime": "14:40",
+          "sourceType": "103",
+          "time": "14:40",
+          "type": "activity",
+          "warnings": []
+        },
+        {
+          "date": "2027-01-01",
+          "durationMinutes": 10,
           "endDate": "2027-01-01",
           "endTime": "15:20",
           "id": "ev-d7423a2c59317824dff2",
@@ -392,18 +415,18 @@
           "navigationUrl": "https://uri.amap.com/search?keyword=%E4%BA%91%E9%A1%B6%E5%A4%A9%E5%AE%AB",
           "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "15:20",
-          "sourceOrder": 7,
-          "sourceTime": "15:00",
+          "sourceOrder": 8,
+          "sourceTime": "15:10",
           "sourceType": "103",
-          "time": "15:00",
+          "time": "15:10",
           "type": "activity",
           "warnings": []
         },
         {
           "date": "2027-01-01",
-          "durationMinutes": 15,
+          "durationMinutes": 10,
           "endDate": "2027-01-01",
-          "endTime": "15:35",
+          "endTime": "15:30",
           "id": "ev-9041f017b8a69c150137",
           "location": {
             "coordinateType": "GCJ02",
@@ -414,8 +437,8 @@
           "name": "恩都里",
           "navigationUrl": "https://uri.amap.com/search?keyword=%E6%81%A9%E9%83%BD%E9%87%8C",
           "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
-          "sourceEndTime": "15:35",
-          "sourceOrder": 8,
+          "sourceEndTime": "15:30",
+          "sourceOrder": 9,
           "sourceTime": "15:20",
           "sourceType": "103",
           "time": "15:20",
@@ -424,7 +447,7 @@
         },
         {
           "date": "2027-01-01",
-          "durationMinutes": 40,
+          "durationMinutes": 45,
           "endDate": "2027-01-01",
           "endTime": "16:20",
           "id": "ev-945c207f51bff95e6c82",
@@ -438,10 +461,10 @@
           "navigationUrl": "https://uri.amap.com/search?keyword=%E9%95%BF%E7%99%BD%E5%B1%B1%E9%9B%AA%E7%BB%92%E8%8A%B1%E9%A9%AF%E9%B9%BF%E5%9B%AD",
           "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "16:20",
-          "sourceOrder": 9,
-          "sourceTime": "15:40",
+          "sourceOrder": 10,
+          "sourceTime": "15:35",
           "sourceType": "103",
-          "time": "15:40",
+          "time": "15:35",
           "type": "activity",
           "warnings": []
         },
@@ -461,7 +484,7 @@
           "navigationUrl": "https://uri.amap.com/search?keyword=%E5%85%AB%E6%97%97%E9%98%81%E4%B9%8C%E6%8B%89%E6%BB%A1%E6%97%8F%E7%81%AB%E9%94%85",
           "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "17:20",
-          "sourceOrder": 10,
+          "sourceOrder": 11,
           "sourceTime": "16:30",
           "sourceType": "101",
           "time": "16:30",
@@ -484,7 +507,7 @@
           "navigationUrl": "https://uri.amap.com/search?keyword=%E4%BA%91%E9%A1%B6%E5%B8%82%E9%9B%86",
           "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "17:40",
-          "sourceOrder": 11,
+          "sourceOrder": 12,
           "sourceTime": "17:25",
           "sourceType": "103",
           "time": "17:25",
@@ -500,7 +523,7 @@
           "name": "长白山站取行李 · 候车",
           "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "18:30",
-          "sourceOrder": 12,
+          "sourceOrder": 13,
           "sourceTime": "17:55",
           "sourceType": "300",
           "time": "17:55",
@@ -525,7 +548,7 @@
           "navigationUrl": "https://uri.amap.com/search?keyword=%E9%95%BF%E7%99%BD%E5%B1%B1%E8%A5%BF%E7%AB%99",
           "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "19:07",
-          "sourceOrder": 13,
+          "sourceOrder": 14,
           "sourceTime": "18:48",
           "sourceType": "202",
           "time": "18:48",
@@ -547,7 +570,7 @@
           "navigationUrl": "https://uri.amap.com/search?keyword=%E6%98%9F%E7%A8%8B%E9%85%92%E5%BA%97%28%E9%95%BF%E7%99%BD%E5%B1%B1%E8%A5%BF%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%BA%97%29",
           "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "",
-          "sourceOrder": 14,
+          "sourceOrder": 15,
           "sourceTime": "19:30",
           "sourceType": "102",
           "time": "19:30",
@@ -1000,8 +1023,8 @@
           "id": "ev-60c9336450d616dd3f96",
           "location": {
             "coordinateType": "GCJ02",
-            "latitude": 42.892897,
-            "longitude": 129.487055,
+            "latitude": 42.892176,
+            "longitude": 129.482419,
             "name": "顺姬冷面(总店)"
           },
           "name": "顺姬冷面(总店)",
@@ -1150,6 +1173,12 @@
       "at": "2026-12-26T12:00:02+08:00",
       "modified": 21,
       "removed": 10
+    },
+    {
+      "added": 1,
+      "at": "2026-12-27T12:00:02+08:00",
+      "modified": 10,
+      "removed": 0
     }
   ],
   "id": "pi-7714306484041949275",
@@ -1255,7 +1284,7 @@
     }
   ],
   "region": "沈阳 · 长白山 · 延吉 · 长春",
-  "revision": "1898db5dd09c540c417906dab50f527538fff3b89d7a109cd44dfd6c834309f7",
+  "revision": "44cad6b28cf19f62161d0449a2c04ef7e85910584f457ce7a53b2b97bfeae21a",
   "route": [
     "深圳",
     "沈阳",
@@ -1271,20 +1300,20 @@
     "journeyId": "7714306484041949275",
     "kind": "pitravel",
     "label": "圆周旅迹实时数据 + 已确认订单校正",
-    "lastFetched": "2026-12-26T12:00:01+08:00",
+    "lastFetched": "2026-12-27T12:00:01+08:00",
     "shareUrl": "https://www.pitravel.cn/web/journey/detail/7714306484041949275",
-    "sourceRevision": "b6744331d620cdc217e1de43c114d61b425c125ae0d9d44f20f8585fa985e018",
-    "updated": 1798245582000
+    "sourceRevision": "78c517be0088d3d81ca3455efe588a63b17ff8e386764a513dae70312f60668e",
+    "updated": 1798299273000
   },
   "start": "2026-12-31",
   "status": "planning",
   "sync": {
     "calendar": {
-      "at": "2026-12-26T12:00:14+08:00",
+      "at": "2026-12-27T12:00:11+08:00",
       "status": "success"
     },
     "feishu": {
-      "at": "2026-12-26T12:00:14+08:00",
+      "at": "2026-12-27T12:00:11+08:00",
       "status": "success"
     },
     "github": {
@@ -1292,7 +1321,7 @@
       "status": "published_snapshot"
     },
     "journey": {
-      "at": "2026-12-26T12:00:01+08:00",
+      "at": "2026-12-27T12:00:01+08:00",
       "status": "success"
     }
   },
