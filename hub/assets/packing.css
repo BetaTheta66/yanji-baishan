@@ -42,3 +42,6 @@
  #packing td:first-child{font-weight:650}
  #packing td:last-child{grid-column:1/-1;color:#604f68}
 }
+#pk-bag>.pk-hotel{display:grid;grid-template-columns:auto 1fr;gap:0 12px}
+#pk-bag>.pk-hotel label{grid-column:2}
+#pk-bag>.pk-hotel strong{grid-row:1}
