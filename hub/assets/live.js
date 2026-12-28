@@ -152,6 +152,10 @@
       { name: '松江河 · 万达', sub: '1/2 滑雪', lat: 42.1509, lng: 127.5127, dates: ['2027-01-02'] },
       { name: '延吉', sub: '1/2 晚—1/3', lat: 42.9197, lng: 129.5037, dates: ['2027-01-02', '2027-01-03'] }
     ];
+    const points = places.concat([
+      {name:'深圳',lat:22.64,lng:113.81}, {name:'敦化',lat:43.38,lng:128.24},
+      {name:'龙嘉',lat:43.99,lng:125.68}, {name:'万达雪场',lat:42.105935,lng:127.504762}
+    ]);
     const wxNames = {0:'晴',1:'少云',2:'多云',3:'阴',45:'雾',48:'雾凇',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'冻雨',57:'冻雨',61:'小雨',63:'中雨',65:'大雨',66:'冻雨',67:'冻雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'阵雨',81:'阵雨',82:'强阵雨',85:'阵雪',86:'强阵雪',95:'雷暴',96:'雷暴冰雹',99:'雷暴冰雹'};
     const wx = c => wxNames[c] || ('天气码 ' + c);
     const num = v => Math.round(v);
@@ -164,8 +168,9 @@
       weatherGrid.innerHTML = '<div class="wx-loading">正在读取实时天气…</div>';
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 9000);
-      const q = 'latitude=' + places.map(p => p.lat).join(',') +
-        '&longitude=' + places.map(p => p.lng).join(',') +
+      const q = 'latitude=' + points.map(p => p.lat).join(',') +
+        '&longitude=' + points.map(p => p.lng).join(',') +
+        '&hourly=temperature_2m,apparent_temperature,wind_gusts_10m,weather_code' +
         '&current=temperature_2m,apparent_temperature,precipitation,snowfall,weather_code,wind_speed_10m' +
         '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max' +
         '&timezone=Asia%2FShanghai&forecast_days=10';
@@ -200,13 +205,16 @@
             '<div class="wx-days">' + rows + '</div></div>';
         }).join('');
         weatherGrid.innerHTML = html;
+        window.dispatchEvent(new CustomEvent('trip-weather',{detail:data}));
         weatherNote.textContent = 'Open-Meteo · ' + (updated || '刚刚') + ' 更新';
       } catch (e) {
         clearTimeout(timer);
         weatherGrid.innerHTML = '<div class="wx-loading">实时天气暂不可用。可打开 <a class="link" href="https://www.weather.com.cn/" target="_blank" rel="noopener">中国天气网 ↗</a> 查看。</div>';
         weatherNote.textContent = '天气读取失败';
+        window.dispatchEvent(new CustomEvent('trip-weather'));
       }
     }
+    window.mountPacking?.(schedule, points, wx, loadWeather);
     loadWeather();
     setInterval(loadWeather, 900000);
   }
