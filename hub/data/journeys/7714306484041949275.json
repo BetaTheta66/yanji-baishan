@@ -966,12 +966,19 @@
           "endDate": "2027-01-03",
           "endTime": "08:55",
           "id": "ev-bc8a823d13b507acb551",
-          "name": "写真馆·选衣换装化妆",
+          "location": {
+            "coordinateType": "GCJ02",
+            "latitude": 42.88089,
+            "longitude": 129.512311,
+            "name": "奕晚枫旅拍工作室"
+          },
+          "name": "奕晚枫旅拍工作室",
+          "navigationUrl": "https://uri.amap.com/search?keyword=%E5%A5%95%E6%99%9A%E6%9E%AB%E6%97%85%E6%8B%8D%E5%B7%A5%E4%BD%9C%E5%AE%A4",
           "note": "新备注待隐私审阅（完整内容已保存在私有快照）",
           "sourceEndTime": "08:55",
           "sourceOrder": 2,
           "sourceTime": "07:50",
-          "sourceType": "300",
+          "sourceType": "104",
           "time": "07:50",
           "type": "activity",
           "warnings": []
@@ -1179,6 +1186,12 @@
       "at": "2026-12-27T12:00:02+08:00",
       "modified": 10,
       "removed": 0
+    },
+    {
+      "added": 0,
+      "at": "2026-12-30T12:00:02+08:00",
+      "modified": 5,
+      "removed": 0
     }
   ],
   "id": "pi-7714306484041949275",
@@ -1284,7 +1297,7 @@
     }
   ],
   "region": "沈阳 · 长白山 · 延吉 · 长春",
-  "revision": "44cad6b28cf19f62161d0449a2c04ef7e85910584f457ce7a53b2b97bfeae21a",
+  "revision": "15bd7d32fadd196511c9cf6197c7092e5249a4977a3b38b6b7c305545f52fd09",
   "route": [
     "深圳",
     "沈阳",
@@ -1300,20 +1313,20 @@
     "journeyId": "7714306484041949275",
     "kind": "pitravel",
     "label": "圆周旅迹实时数据 + 已确认订单校正",
-    "lastFetched": "2026-12-27T12:00:01+08:00",
+    "lastFetched": "2026-12-30T12:00:02+08:00",
     "shareUrl": "https://www.pitravel.cn/web/journey/detail/7714306484041949275",
-    "sourceRevision": "78c517be0088d3d81ca3455efe588a63b17ff8e386764a513dae70312f60668e",
-    "updated": 1798299273000
+    "sourceRevision": "ee38a87c04106b21ab7bab660496d76f13301a58190ecb621c0e2d341d8f0ee4",
+    "updated": 1798601976000
   },
   "start": "2026-12-31",
   "status": "planning",
   "sync": {
     "calendar": {
-      "at": "2026-12-27T12:00:11+08:00",
+      "at": "2026-12-30T12:00:32+08:00",
       "status": "success"
     },
     "feishu": {
-      "at": "2026-12-27T12:00:11+08:00",
+      "at": "2026-12-30T12:00:32+08:00",
       "status": "success"
     },
     "github": {
@@ -1321,7 +1334,7 @@
       "status": "published_snapshot"
     },
     "journey": {
-      "at": "2026-12-27T12:00:01+08:00",
+      "at": "2026-12-30T12:00:02+08:00",
       "status": "success"
     }
   },
@@ -1342,7 +1355,7 @@
       "name": "确定民俗园写真工作室与档期",
       "note": "由已存在苹果待办读入，完成状态保留",
       "source": "apple",
-      "status": "todo"
+      "status": "done"
     },
     {
       "category": "交通",
@@ -1351,7 +1364,7 @@
       "name": "确认星程/万达雪场→雪岭→延吉包车接人和行李交接",
       "note": "酒店已移至西景区游客中心附近；11:00在哪接人、如何取行李、是否11:30发车，须与司机约定。报价不限等候不等于景区不限时。",
       "source": "apple",
-      "status": "todo"
+      "status": "done"
     },
     {
       "category": "体验",
@@ -1360,7 +1373,7 @@
       "name": "确认 1/1 下午教练档期",
       "note": "由已存在苹果待办读入，完成状态保留",
       "source": "apple",
-      "status": "todo"
+      "status": "done"
     },
     {
       "category": "景区",
@@ -1437,26 +1450,6 @@
   "travelers": 2,
   "warnings": [],
   "wishlist": [
-    {
-      "id": "ev-0f4f760f18c71881dbed",
-      "name": "桑榆写真(延吉店)",
-      "note": ""
-    },
-    {
-      "id": "ev-0cd55398ae86cc6c9f79",
-      "name": "9527摄影工作室(延吉店)",
-      "note": ""
-    },
-    {
-      "id": "ev-5027c04f37a83a6c4a13",
-      "name": "花千树旅拍写真(延吉店)",
-      "note": ""
-    },
-    {
-      "id": "ev-23a9a177db120a8d24e0",
-      "name": "树里写真馆·富士体验店",
-      "note": ""
-    },
     {
       "id": "ev-a056b075f5bc05f95e13",
       "name": "顺姬冷面(总店)",
